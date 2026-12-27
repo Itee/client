@@ -6,7 +6,7 @@
  */
 
 export * from './cores/_cores.js'
-export * from './input_devices/_inputDevices.js'
+export * from './input-devices/_inputDevices.js'
 export * from './loaders/_loaders.js'
 export * from './managers/_managers.js'
 export * from './utils/_utils.js'

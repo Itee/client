@@ -11,7 +11,7 @@ import {
 
 /**
  * @class
- * @classdesc TStore is a simple javascript object whose purpose is to store some ket/value data to future usage. It could be enable/disable.
+ * @classdesc Store is a simple javascript object whose purpose is to store some ket/value data to future usage. It could be enable/disable.
  *
  * @example {@lang javascript}
  * var cache = new TCache()
@@ -21,7 +21,7 @@ import {
  * @author [Tristan Valcke]{@link https://github.com/Itee}
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  */
-class TStore {
+class Store {
 
     /**
      * @constructor
@@ -179,7 +179,7 @@ class TStore {
     /**
      *
      * @param value
-     * @return {TStore} The current instance (this)
+     * @return {Store} The current instance (this)
      */
     setCollection( value ) {
 
@@ -191,7 +191,7 @@ class TStore {
     /**
      *
      * @param value
-     * @return {TStore} The current instance (this)
+     * @return {Store} The current instance (this)
      */
     setAllowOverride( value ) {
 
@@ -203,7 +203,7 @@ class TStore {
     /**
      *
      * @param value
-     * @return {TStore} The current instance (this)
+     * @return {Store} The current instance (this)
      */
     setKeyValidators( value ) {
 
@@ -215,7 +215,7 @@ class TStore {
     /**
      *
      * @param value
-     * @return {TStore} The current instance (this)
+     * @return {Store} The current instance (this)
      */
     setValueValidators( value ) {
 
@@ -232,7 +232,7 @@ class TStore {
      * @param {*} key
      * @param {*} value
      * @param {Boolean} force
-     * @return {TStore} The current instance (this)
+     * @return {Store} The current instance (this)
      */
     add( key, value, force = false ) {
 
@@ -240,8 +240,8 @@ class TStore {
             throw new TypeError( `Item with key (${ key }) already exist in collection !` )
         }
 
-        TStore._validate( key, this._keyValidators )
-        TStore._validate( value, this._valueValidators )
+        Store._validate( key, this._keyValidators )
+        Store._validate( value, this._valueValidators )
 
         this._collection[ key ] = value
 
@@ -276,7 +276,7 @@ class TStore {
      * Remove to value from the cache. Does nothing if the key does not exist.
      *
      * @param key
-     * @return {TStore} The current instance (this)
+     * @return {Store} The current instance (this)
      */
     remove( key ) {
 
@@ -288,7 +288,7 @@ class TStore {
 
     /**
      * Clear the cache and reset collection to an empty object.
-     * @return {TStore} The current instance (this)
+     * @return {Store} The current instance (this)
      */
     clear() {
 
@@ -300,4 +300,4 @@ class TStore {
 
 }
 
-export { TStore }
+export { Store }

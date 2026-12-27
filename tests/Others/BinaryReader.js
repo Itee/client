@@ -4,7 +4,7 @@
  */
 
 const { byteToBits }    = require( 'itee-utils' )
-const { TBinaryReader } = require( '../../builds/itee-client.cjs' )
+const { BinaryReader } = require( '../../builds/itee-client.cjs' )
 
 const a = 0
 const b = 1
@@ -59,7 +59,7 @@ const i = 128
     view[ 3 ]         = 48
 
 
-    const binaryReader = new TBinaryReader( {
+    const binaryReader = new BinaryReader( {
         buffer: arrayBuffer
     } )
 

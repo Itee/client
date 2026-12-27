@@ -2,14 +2,14 @@
  * @author [Tristan Valcke]{@link https://github.com/Itee}
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  *
- * @class TDataBaseManager
+ * @class DatabaseManager
  * @classdesc The base class of database managers. Give the basic interface about database call.
  *
  * @requires {@link HttpVerb}
  * @requires {@link ResponseType}
  * @requires {@link HttpStatusCode}
  * @requires {@link TOrchestrator}
- * @requires {@link TStore}
+ * @requires {@link Store}
  *
  * @example Todo
  *
@@ -50,7 +50,7 @@ import {
     HttpVerb,
     ResponseType
 }                 from '../cores/TConstants.js'
-import { TStore } from '../cores/TStore.js'
+import { Store } from '../cores/Store.js'
 
 
 /**
@@ -95,7 +95,7 @@ const RequestType = /*#__PURE__*/toEnum( {
 /**
  * @class
  */
-class TDataBaseManager {
+class DatabaseManager {
 
     /**
      *
@@ -121,7 +121,7 @@ class TDataBaseManager {
         this.requestsConcurrency    = _parameters.requestsConcurrency
         this.logger                 = _parameters.logger
 
-        this._cache                = new TStore()
+        this._cache                = new Store()
         this._waitingQueue         = []
         this._aggregateQueue       = []
         this._requestQueue         = []
@@ -136,8 +136,8 @@ class TDataBaseManager {
      * @returns {number}
      */
     static get requestId() {
-        TDataBaseManager._requestId++
-        return TDataBaseManager._requestId
+        DatabaseManager._requestId++
+        return DatabaseManager._requestId
     }
     /**
      *
@@ -169,7 +169,7 @@ class TDataBaseManager {
 
     set responseType( value ) {
 
-        if ( isNull( value ) ) { throw new Error( 'TDataBaseManager: responseType cannot be null !' ) }
+        if ( isNull( value ) ) { throw new Error( 'DatabaseManager: responseType cannot be null !' ) }
         if ( isNull( value ) ) { throw new TypeError( 'Response type cannot be null ! Expect a non empty string.' ) }
         if ( isUndefined( value ) ) { throw new TypeError( 'Response type cannot be undefined ! Expect a non empty string.' ) }
         //        if ( !( value instanceof ResponseType ) ) { throw new TypeError( `Response type cannot be an instance of ${value.constructor.name} ! Expect a value from ResponseType enum.` ) }
@@ -278,7 +278,7 @@ class TDataBaseManager {
     /**
      *
      * @param value
-     * @returns {TDataBaseManager}
+     * @returns {DatabaseManager}
      */
     setBasePath( value ) {
 
@@ -290,7 +290,7 @@ class TDataBaseManager {
     /**
      *
      * @param value
-     * @returns {TDataBaseManager}
+     * @returns {DatabaseManager}
      */
     setResponseType( value ) {
 
@@ -302,7 +302,7 @@ class TDataBaseManager {
     /**
      *
      * @param value
-     * @returns {TDataBaseManager}
+     * @returns {DatabaseManager}
      */
     setBunchSize( value ) {
 
@@ -314,7 +314,7 @@ class TDataBaseManager {
     /**
      *
      * @param value
-     * @returns {TDataBaseManager}
+     * @returns {DatabaseManager}
      */
     setRequestAggregationTime( value ) {
 
@@ -326,7 +326,7 @@ class TDataBaseManager {
     /**
      *
      * @param value
-     * @returns {TDataBaseManager}
+     * @returns {DatabaseManager}
      */
     setRequestsConcurrency( value ) {
 
@@ -338,7 +338,7 @@ class TDataBaseManager {
     /**
      *
      * @param value
-     * @returns {TDataBaseManager}
+     * @returns {DatabaseManager}
      */
     setLogger( value ) {
 
@@ -463,7 +463,7 @@ class TDataBaseManager {
 
         } else {
 
-            onErrorCallback( 'TDataBaseManager.create: Invalid data type, expect object or array of objects.' )
+            onErrorCallback( 'DatabaseManager.create: Invalid data type, expect object or array of objects.' )
 
         }
 
@@ -509,7 +509,7 @@ class TDataBaseManager {
 
         } else {
 
-            onErrorCallback( 'TDataBaseManager.read: Invalid data type, expect string, object or array of objects.' )
+            onErrorCallback( 'DatabaseManager.read: Invalid data type, expect string, object or array of objects.' )
 
         }
 
@@ -527,12 +527,12 @@ class TDataBaseManager {
     update( condition, update, onLoadCallback, onProgressCallback, onErrorCallback ) {
 
         if ( isNotDefined( update ) ) {
-            onErrorCallback( 'TDataBaseManager.update: Update data cannot be null or undefined !' )
+            onErrorCallback( 'DatabaseManager.update: Update data cannot be null or undefined !' )
             return
         }
 
         if ( isNotObject( update ) ) {
-            onErrorCallback( 'TDataBaseManager.update: Invalid update data type. Expect an object.' )
+            onErrorCallback( 'DatabaseManager.update: Invalid update data type. Expect an object.' )
             return
         }
 
@@ -566,7 +566,7 @@ class TDataBaseManager {
 
         } else {
 
-            onErrorCallback( 'TDataBaseManager.update: Invalid data type, expect string, object or array of objects.' )
+            onErrorCallback( 'DatabaseManager.update: Invalid data type, expect string, object or array of objects.' )
 
         }
 
@@ -612,7 +612,7 @@ class TDataBaseManager {
 
         } else {
 
-            onErrorCallback( 'TDataBaseManager.delete: Invalid data type, expect null, string, object or array of objects.' )
+            onErrorCallback( 'DatabaseManager.delete: Invalid data type, expect null, string, object or array of objects.' )
 
         }
 
@@ -831,7 +831,7 @@ class TDataBaseManager {
     }
 
     //// Data parsing
-    // Expect that methods were reimplemented when TDataBaseManager is inherited
+    // Expect that methods were reimplemented when DatabaseManager is inherited
 
     /**
      * Dispatch response to the correct handler in function of response type
@@ -1604,14 +1604,14 @@ class TDataBaseManager {
  * @type {number}
  * @private
  */
-TDataBaseManager._requestId = 0
+DatabaseManager._requestId = 0
 
 /**
  *
  * @type {Object}
  * @private
  */
-TDataBaseManager._requests = {
+DatabaseManager._requests = {
     /**
      * The global waiting queue to process
      */
@@ -1644,6 +1644,6 @@ TDataBaseManager._requests = {
         delete: {}
     }
 }
-//TDataBaseManager._orchestrator = TOrchestrator
+//DatabaseManager._orchestrator = TOrchestrator
 
-export { TDataBaseManager }
+export { DatabaseManager }

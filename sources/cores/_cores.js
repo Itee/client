@@ -1,13 +1,13 @@
 /**
  * @module InputDevice
- * @description Intermediary export file for cores. Export [Constants]{@link globals}, [TStore]{@link TStore}, [TAbstractFactory]{@link TAbstractFactory}, [TCloningFactory]{@link TCloningFactory}, and [TInstancingFactory]{@link TInstancingFactory}
+ * @description Intermediary export file for cores. Export [Constants]{@link globals}, [Store]{@link Store}, [AbstractFactory]{@link AbstractFactory}, [CloningFactory]{@link CloningFactory}, and [InstancingFactory]{@link InstancingFactory}
  *
  * @author [Tristan Valcke]{@link https://github.com/Itee}
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  */
 
 export * from './TConstants.js'
-export { TStore } from './TStore.js'
-export { TAbstractFactory } from './TAbstractFactory.js'
-export { TCloningFactory } from './TCloningFactory.js'
-export { TInstancingFactory } from './TInstancingFactory.js'
+export { Store } from './Store.js'
+export { AbstractFactory } from './AbstractFactory.js'
+export { CloningFactory } from './CloningFactory.js'
+export { InstancingFactory } from './InstancingFactory.js'

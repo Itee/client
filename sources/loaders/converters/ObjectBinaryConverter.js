@@ -1,8 +1,8 @@
-import { TBinaryConverter } from '../TBinaryConverter.js'
+import { BinaryConverter } from '../BinaryConverter.js'
 
-// import { DefaultBinarySerializer } from '../TBinarySerializer'
+// import { DefaultBinarySerializer } from '../BinarySerializer'
 
-class ObjectBinaryConverter extends TBinaryConverter {
+class ObjectBinaryConverter extends BinaryConverter {
     constructor( subType, serializer ) { super( subType || Object, serializer ) }
 
     to( writer, instance, options = {} ) {
@@ -66,7 +66,7 @@ class ObjectBinaryConverter extends TBinaryConverter {
         //            writer.setUint32( key.length )
         //            writer.setString( key )
         //
-        //            TBinarySerializer.serialize( instance[ key ] )
+        //            BinarySerializer.serialize( instance[ key ] )
         //        }
 
     }
@@ -88,9 +88,9 @@ class ObjectBinaryConverter extends TBinaryConverter {
             //            const descriptor = descriptors[ keyName ]
             //
             //            if ( descriptor.writable ) {
-            //                instance[ keyName ] = TBinarySerializer._deserialize()
+            //                instance[ keyName ] = BinarySerializer._deserialize()
             //            } else {
-            //                var deseri = TBinarySerializer._deserialize()
+            //                var deseri = BinarySerializer._deserialize()
             //            }
         }
         return instance

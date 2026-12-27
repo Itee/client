@@ -5,14 +5,14 @@ import { Keys }                     from '../cores/TConstants.js'
 
 /**
  * @class
- * @classdesc TKeyboardController allow single source of thruth for keyboard state checking (based on Lee Stemkoski work).
- * See TKeyboardController.k object data below for names of keys whose state can be polled
+ * @classdesc KeyboardController allow single source of thruth for keyboard state checking (based on Lee Stemkoski work).
+ * See KeyboardController.k object data below for names of keys whose state can be polled
  *
  * @author [Tristan Valcke]{@link https://github.com/Itee}
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  * @example {@lang javascript}
  * // (1) create a global variable:
- * var keyboard = new TKeyboardController();
+ * var keyboard = new KeyboardController();
  *
  * // (2) during main loop:
  * keyboard.update();
@@ -22,7 +22,7 @@ import { Keys }                     from '../cores/TConstants.js'
  * keyboard.pressed("A") -- true as long as key is being pressed
  * keyboard.up("A")      -- true for one update cycle after key is released
  */
-class TKeyboardController {
+class KeyboardController {
 
     /**
      *
@@ -37,8 +37,8 @@ class TKeyboardController {
         //         }
 
         // bind keyEvents
-        document.addEventListener( 'keydown', TKeyboardController.onKeyDown, false )
-        document.addEventListener( 'keyup', TKeyboardController.onKeyUp, false )
+        document.addEventListener( 'keydown', KeyboardController.onKeyDown, false )
+        document.addEventListener( 'keyup', KeyboardController.onKeyUp, false )
 
     }
     /**
@@ -47,8 +47,8 @@ class TKeyboardController {
      * @return {string}
      */
     static keyName( keyCode ) {
-        return ( TKeyboardController.k[ keyCode ] !== null ) ?
-               TKeyboardController.k[ keyCode ] :
+        return ( KeyboardController.k[ keyCode ] !== null ) ?
+               KeyboardController.k[ keyCode ] :
                String.fromCharCode( keyCode )
     }
     /**
@@ -56,9 +56,9 @@ class TKeyboardController {
      * @param event
      */
     static onKeyUp( event ) {
-        var key = TKeyboardController.keyName( event.keyCode )
-        if ( TKeyboardController.status[ key ] ) {
-            TKeyboardController.status[ key ].pressed = false
+        var key = KeyboardController.keyName( event.keyCode )
+        if ( KeyboardController.status[ key ] ) {
+            KeyboardController.status[ key ].pressed = false
         }
     }
     /**
@@ -66,9 +66,9 @@ class TKeyboardController {
      * @param event
      */
     static onKeyDown( event ) {
-        var key = TKeyboardController.keyName( event.keyCode )
-        if ( !TKeyboardController.status[ key ] ) {
-            TKeyboardController.status[ key ] = {
+        var key = KeyboardController.keyName( event.keyCode )
+        if ( !KeyboardController.status[ key ] ) {
+            KeyboardController.status[ key ] = {
                 down:              false,
                 pressed:           false,
                 up:                false,
@@ -80,25 +80,25 @@ class TKeyboardController {
      *
      */
     update() {
-        for ( var key in TKeyboardController.status ) {
+        for ( var key in KeyboardController.status ) {
             // insure that every keypress has "down" status exactly once
-            if ( !TKeyboardController.status[ key ].updatedPreviously ) {
-                TKeyboardController.status[ key ].down              = true
-                TKeyboardController.status[ key ].pressed           = true
-                TKeyboardController.status[ key ].updatedPreviously = true
+            if ( !KeyboardController.status[ key ].updatedPreviously ) {
+                KeyboardController.status[ key ].down              = true
+                KeyboardController.status[ key ].pressed           = true
+                KeyboardController.status[ key ].updatedPreviously = true
             } else { // updated previously
-                TKeyboardController.status[ key ].down = false
+                KeyboardController.status[ key ].down = false
             }
 
             // key has been flagged as "up" since last update
-            if ( TKeyboardController.status[ key ].up ) {
-                delete TKeyboardController.status[ key ]
+            if ( KeyboardController.status[ key ].up ) {
+                delete KeyboardController.status[ key ]
                 continue // move on to next key
             }
 
-            if ( !TKeyboardController.status[ key ].pressed ) // key released
+            if ( !KeyboardController.status[ key ].pressed ) // key released
             {
-                TKeyboardController.status[ key ].up = true
+                KeyboardController.status[ key ].up = true
             }
         }
     }
@@ -109,7 +109,7 @@ class TKeyboardController {
      * @return {*}
      */
     down( keyName ) {
-        return ( TKeyboardController.status[ keyName ] && TKeyboardController.status[ keyName ].down )
+        return ( KeyboardController.status[ keyName ] && KeyboardController.status[ keyName ].down )
     }
 
     /**
@@ -118,7 +118,7 @@ class TKeyboardController {
      * @return {*|pressed|boolean}
      */
     pressed( keyName ) {
-        return ( TKeyboardController.status[ keyName ] && TKeyboardController.status[ keyName ].pressed )
+        return ( KeyboardController.status[ keyName ] && KeyboardController.status[ keyName ].pressed )
     }
 
     /**
@@ -127,7 +127,7 @@ class TKeyboardController {
      * @return {*}
      */
     up( keyName ) {
-        return ( TKeyboardController.status[ keyName ] && TKeyboardController.status[ keyName ].up )
+        return ( KeyboardController.status[ keyName ] && KeyboardController.status[ keyName ].up )
     }
 
     /**
@@ -135,7 +135,7 @@ class TKeyboardController {
      */
     debug() {
         var list = 'Keys active: '
-        for ( var arg in TKeyboardController.status ) {
+        for ( var arg in KeyboardController.status ) {
             list += ' ' + arg
         }
         TLogger.log( list )
@@ -147,12 +147,12 @@ class TKeyboardController {
  *
  * @type {Keys}
  */
-TKeyboardController.k = Keys
+KeyboardController.k = Keys
 
 /**
  *
  * @type {{}}
  */
-TKeyboardController.status = {}
+KeyboardController.status = {}
 
-export { TKeyboardController }
+export { KeyboardController }

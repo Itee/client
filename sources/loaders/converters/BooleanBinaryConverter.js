@@ -2,9 +2,9 @@
  * @author [Tristan Valcke]{@link https://github.com/Itee}
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  */
-import { TBinaryConverter } from '../TBinaryConverter.js'
+import { BinaryConverter } from '../BinaryConverter.js'
 
-class BooleanBinaryConverter extends TBinaryConverter {
+class BooleanBinaryConverter extends BinaryConverter {
 
     constructor( serializer ) { super( Boolean, serializer ) }
 

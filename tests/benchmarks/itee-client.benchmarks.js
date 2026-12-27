@@ -1,4 +1,4 @@
-import {isDateSuite, isRegExSuite} from './loaders/TBinarySerializer.bench.js'
+import {isDateSuite, isRegExSuite} from './loaders/BinarySerializer.bench.js'
 
 const suites = [
 	isDateSuite,

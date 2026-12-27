@@ -1,6 +1,6 @@
-//import { DefaultBinarySerializer } from './TBinarySerializer'
+//import { DefaultBinarySerializer } from './BinarySerializer'
 
-class TBinaryConverter {
+class BinaryConverter {
 
     constructor( targetType, serializer = null ) {
 //    constructor ( targetType, serializer = DefaultBinarySerializer ) {
@@ -12,7 +12,7 @@ class TBinaryConverter {
 
     /**
      *
-     * @param {TBinaryWriter} writer
+     * @param {BinaryWriter} writer
      * @param instance
      * @param options
      */
@@ -20,7 +20,7 @@ class TBinaryConverter {
 
     /**
      *
-     * @param {TBinaryReader} reader
+     * @param {BinaryReader} reader
      * @param options
      * @returns {*}
      */
@@ -32,4 +32,4 @@ class TBinaryConverter {
 
 }
 
-export { TBinaryConverter }
+export { BinaryConverter }

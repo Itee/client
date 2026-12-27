@@ -9,20 +9,20 @@ import {
 } from '@itee/tasks/sources/lints/lint.conf.mjs'
 
 SourceRulesSet.ignores                   = [
-    'sources/managers/TDataBaseManager.js',
+    'sources/managers/DatabaseManager.js',
     'sources/webapis/WebAPI.js',
     'sources/workers/AbstractWorker.js',
-    'sources/input_devices/TKeyboardController.js',
+    'sources/input-devices/KeyboardController.js',
 ]
 SourceRulesSet.rules[ 'no-console' ]     = 'warn'
 SourceRulesSet.rules[ 'no-unused-vars' ] = 'warn'
 
 SourceFrontendRulesSet.files = [
-    'sources/managers/TDataBaseManager.js',
+    'sources/managers/DatabaseManager.js',
     'sources/webapis/WebAPI.js',
     'sources/workers/AbstractWorker.js',
-    'sources/input_devices/TKeyboardController.js',
-    'sources/loaders/TBinarySerializer.js'
+    'sources/input-devices/KeyboardController.js',
+    'sources/loaders/BinarySerializer.js'
 ]
 
 const webApiRuleSet = new RulesSet( {
@@ -35,7 +35,7 @@ const webApiRuleSet = new RulesSet( {
 
 const binarySerializerRuleSet = new RulesSet( {
     name:  'sources/expected_rules',
-    files: [ 'sources/loaders/TBinarySerializer.js' ],
+    files: [ 'sources/loaders/BinarySerializer.js' ],
     rules: {
         'no-unused-vars': 'warn'
     }

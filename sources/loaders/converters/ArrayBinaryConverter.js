@@ -1,8 +1,8 @@
-import { TBinaryConverter } from '../TBinaryConverter.js'
+import { BinaryConverter } from '../BinaryConverter.js'
 
-// import { DefaultBinarySerializer } from '../TBinarySerializer'
+// import { DefaultBinarySerializer } from '../BinarySerializer'
 
-class ArrayBinaryConverter extends TBinaryConverter {
+class ArrayBinaryConverter extends BinaryConverter {
     constructor( serializer ) { super( Array, serializer ) }
 
     to( writer, instance, options = {} ) {

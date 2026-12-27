@@ -22,8 +22,8 @@ import { ObjectBinaryConverter }    from './converters/ObjectBinaryConverter.js'
 import { RegExBinaryConverter }     from './converters/RegExBinaryConverter.js'
 import { StringBinaryConverter }    from './converters/StringBinaryConverter.js'
 import { UndefinedBinaryConverter } from './converters/UndefinedBinaryConverter.js'
-import { TBinaryReader }            from './TBinaryReader.js'
-import { TBinaryWriter }            from './TBinaryWriter.js'
+import { BinaryReader }            from './BinaryReader.js'
+import { BinaryWriter }            from './BinaryWriter.js'
 
 //const BinaryType = toEnum( {
 //    Null:        0,
@@ -79,12 +79,12 @@ function isRegEx( value ) {
     return value instanceof RegExp
 }
 
-class TBinarySerializer {
+class BinarySerializer {
 
     constructor() {
 
-        this.reader = new TBinaryReader()
-        this.writer = new TBinaryWriter()
+        this.reader = new BinaryReader()
+        this.writer = new BinaryWriter()
 
         this.converters = new Map( [
             [ BinaryType.Null, new NullBinaryConverter( this ) ],
@@ -150,7 +150,7 @@ class TBinarySerializer {
             this.writer.setString( ctorName )
 
             if ( !converter.has( ctorName ) ) {
-                console.info( `Need to create new converter for ${ ctorName } serialization. The serialization of this class could be optimized using it's own dedicated serializer that extend TBinaryConverter and add it to serializer converters.` )
+                console.info( `Need to create new converter for ${ ctorName } serialization. The serialization of this class could be optimized using it's own dedicated serializer that extend BinaryConverter and add it to serializer converters.` )
                 converter.set( ctorName, new ObjectBinaryConverter( ctor, this ) )
             }
             converter = converter.get( ctorName )
@@ -217,7 +217,7 @@ class TBinarySerializer {
             //            const ctorName = this.reader.getString( ctorNameLength )
             //
             //            if ( !converter.has( ctorName ) ) {
-            //                console.info( `Need to create new converter for ${ ctorName } serialization. The serialization of this class could be optimized using it's own dedicated serializer that extend TBinaryConverter and add it to serializer
+            //                console.info( `Need to create new converter for ${ ctorName } serialization. The serialization of this class could be optimized using it's own dedicated serializer that extend BinaryConverter and add it to serializer
             // converters.` ) converter.set( ctorName, new ObjectBinaryConverter( ctor ) ) } converter = converter.get( ctorName )
         }
 
@@ -247,12 +247,12 @@ class TBinarySerializer {
 
 }
 
-const binarySerializerInstance = /*#__PURE__*/new TBinarySerializer()
+const binarySerializerInstance = /*#__PURE__*/new BinarySerializer()
 
 export {
     isDate,
     isRegEx,
     binarySerializerInstance as DefaultBinarySerializer,
-    TBinarySerializer,
+    BinarySerializer,
     BinaryType
 }

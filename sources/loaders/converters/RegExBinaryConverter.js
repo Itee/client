@@ -1,6 +1,6 @@
-import { TBinaryConverter } from '../TBinaryConverter.js'
+import { BinaryConverter } from '../BinaryConverter.js'
 
-class RegExBinaryConverter extends TBinaryConverter {
+class RegExBinaryConverter extends BinaryConverter {
     constructor( serializer ) { super( RegExp, serializer ) }
 
     from( reader, options = {} ) {

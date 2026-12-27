@@ -44,12 +44,12 @@ const Byte = /*#__PURE__*/toEnum( {
 
 /**
  * @class
- * @classdesc TBinaryReader is design to perform fast binary read/write
+ * @classdesc BinaryReader is design to perform fast binary read/write
  *
  * @author [Tristan Valcke]{@link https://github.com/Itee}
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  */
-class TBinaryReader {
+class BinaryReader {
 
     /**
      * @constructor
@@ -183,7 +183,7 @@ class TBinaryReader {
      * @param buffer
      * @param offset
      * @param length
-     * @returns {TBinaryReader}
+     * @returns {BinaryReader}
      */
     setBuffer( buffer, offset, length ) {
 
@@ -198,7 +198,7 @@ class TBinaryReader {
     /**
      *
      * @param value
-     * @returns {TBinaryReader}
+     * @returns {BinaryReader}
      */
     setOffset( value ) {
 
@@ -210,7 +210,7 @@ class TBinaryReader {
     /**
      *
      * @param value
-     * @returns {TBinaryReader}
+     * @returns {BinaryReader}
      */
     setLength( value ) {
 
@@ -222,7 +222,7 @@ class TBinaryReader {
     /**
      *
      * @param endianness
-     * @returns {TBinaryReader}
+     * @returns {BinaryReader}
      */
     setEndianness( endianness ) {
 
@@ -1023,7 +1023,7 @@ class TBinaryReader {
 }
 
 export {
-    TBinaryReader,
+    BinaryReader,
     Endianness,
     Byte
 }

@@ -1,15 +1,15 @@
-import { TStore } from './TStore.js'
+import { Store } from './Store.js'
 
 /**
  * @class
  * @classdesc The abstract class to create factory
  * @abstract
- * @extends TStore
+ * @extends Store
  *
  * @author [Tristan Valcke]{@link https://github.com/Itee}
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  */
-class TAbstractFactory extends TStore {
+class AbstractFactory extends Store {
 
     /**
      * @constructor
@@ -39,4 +39,4 @@ class TAbstractFactory extends TStore {
 
 }
 
-export { TAbstractFactory }
+export { AbstractFactory }

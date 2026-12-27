@@ -1,8 +1,8 @@
-import { TBinaryConverter } from '../TBinaryConverter.js'
+import { BinaryConverter } from '../BinaryConverter.js'
 
-// import { DefaultBinarySerializer } from '../TBinarySerializer'
+// import { DefaultBinarySerializer } from '../BinarySerializer'
 
-class DateBinaryConverter extends TBinaryConverter {
+class DateBinaryConverter extends BinaryConverter {
     constructor( serializer ) { super( Date, serializer ) }
 
     to( writer, instance, options = {} ) {

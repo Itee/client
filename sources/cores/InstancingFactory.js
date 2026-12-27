@@ -1,16 +1,17 @@
-import { TAbstractFactory } from './TAbstractFactory.js'
+import { AbstractFactory } from './AbstractFactory.js'
 
 /**
  * @class
- * @classdesc The TCloningFactory is a kind a factory that performe instanciation by cloning a base instance.
- * @extends TAbstractFactory
+ * @classdesc The InstancingFactory is a kind a factory that performe instanciation based on registred constructor.
+ * @extends AbstractFactory
  *
  * @author [Tristan Valcke]{@link https://github.com/Itee}
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  */
-class TCloningFactory extends TAbstractFactory {
+class InstancingFactory extends AbstractFactory {
 
     /**
+     * The ctor description
      * @param parameters
      */
     constructor( parameters = {} ) {
@@ -30,10 +31,11 @@ class TCloningFactory extends TAbstractFactory {
     create( key, ...parameters ) {
         super.create( key, ...parameters )
 
-        return this.get( key ).clone( ...parameters )
+        return new this.get( key )( ...parameters )
 
     }
+
 }
 
-export { TCloningFactory }
+export { InstancingFactory }
 

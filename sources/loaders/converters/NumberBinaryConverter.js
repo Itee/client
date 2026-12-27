@@ -1,6 +1,6 @@
-import { TBinaryConverter } from '../TBinaryConverter.js'
+import { BinaryConverter } from '../BinaryConverter.js'
 
-class NumberBinaryConverter extends TBinaryConverter {
+class NumberBinaryConverter extends BinaryConverter {
     constructor( serializer ) { super( Number, serializer ) }
 
     to( writer, instance, options = {} ) {

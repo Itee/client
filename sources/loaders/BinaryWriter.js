@@ -8,14 +8,14 @@ import {
 import {
     Byte,
     Endianness
-} from './TBinaryReader.js'
+} from './BinaryReader.js'
 
 /**
  * @author [Tristan Valcke]{@link https://github.com/Itee}
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  */
 
-class TBinaryWriter {
+class BinaryWriter {
 
     constructor( {
         buffer = new ArrayBuffer( 1024 ),
@@ -122,7 +122,7 @@ class TBinaryWriter {
      * @param buffer
      * @param offset
      * @param length
-     * @returns {TBinaryReader}
+     * @returns {BinaryReader}
      */
     setBuffer( buffer, offset, length ) {
 
@@ -137,7 +137,7 @@ class TBinaryWriter {
     /**
      *
      * @param value
-     * @returns {TBinaryReader}
+     * @returns {BinaryReader}
      */
     setOffset( value ) {
 
@@ -149,7 +149,7 @@ class TBinaryWriter {
     /**
      *
      * @param value
-     * @returns {TBinaryReader}
+     * @returns {BinaryReader}
      */
     setLength( value ) {
 
@@ -161,7 +161,7 @@ class TBinaryWriter {
     /**
      *
      * @param endianess
-     * @returns {TBinaryReader}
+     * @returns {BinaryReader}
      */
     setEndianess( endianess ) {
 
@@ -426,4 +426,4 @@ class TBinaryWriter {
 
 }
 
-export { TBinaryWriter }
+export { BinaryWriter }
