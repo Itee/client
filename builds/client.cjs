@@ -1,16 +1,18 @@
 /**
- * ┳      ┏┓┓•         ┏┓ ┏┓ ┏┓      ┏┓ ┳┳┓   ┓  ┓  
- * ┃╋┏┓┏┓ ┃ ┃┓┏┓┏┓╋  ┓┏┣┫  ┫ ┃┫  ━━  ┣ ┏┃┃┃┏┓┏┫┓┏┃┏┓
- * ┻┗┗ ┗ •┗┛┗┗┗ ┛┗┗  ┗┛┗┛•┗┛•┗┛      ┗┛┛┛ ┗┗┛┗┻┗┻┗┗ 
- *                                                  
+ * ┳      ┏┓┓•         ┓┏┓ ┏┓ ┓      ┏┓            ┏┳ 
+ * ┃╋┏┓┏┓ ┃ ┃┓┏┓┏┓╋  ┓┏┃┃┫ ┃┫ ┃  ━━  ┃ ┏┓┏┳┓┏┳┓┏┓┏┓ ┃┏
+ * ┻┗┗ ┗ •┗┛┗┗┗ ┛┗┗  ┗┛┻┗┛•┗┛•┻      ┗┛┗┛┛┗┗┛┗┗┗┛┛┗┗┛┛
+ *                                                    
  * @desc    The client side of the Itee solution for 3d web, this package is design to work with an Itee server.
- * @author  [Tristan Valcke]{@link https://github.com/Itee}
- * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
+ * @author  [Itee (Tristan Valcke)]{@link https://github.com/Itee}
+ * @license [BSD-3-Clause]{@link https://opensource.org/licenses}
  * 
  */
-import { toEnum, toArray } from 'itee-utils';
-import { isNull, isUndefined, isNotObject, isNotBoolean, isNotArray, isString, isFunction, isNotUndefined, isNotArrayBuffer, isNotNumber, isNotDefined, isBoolean, isNumber, isArray, isObject, isNotString, isEmptyString, isBlankString, isNumberPositive, isNumberNegative, isZero, isNotEmptyArray, isArrayOfSingleElement, isNotEmptyObject, isNotEmptyString, isNotBlankString, isEmptyObject, isDefined, isEmptyArray, isArrayBuffer } from 'itee-validators';
-import { DefaultLogger, TLogger } from 'itee-core';
+'use strict';
+
+var utils = require('@itee/utils');
+var validators = require('@itee/validators');
+var core = require('@itee/core');
 
 /**
  * A freezed javascript object used like an enum.
@@ -55,7 +57,7 @@ import { DefaultLogger, TLogger } from 'itee-core';
  * @type {FileFormat}
  * @description The FileFormat Enum give some commonly used file format in 3d context
  */
-const FileFormat = /*#__PURE__*/toEnum( {
+const FileFormat = /*#__PURE__*/utils.toEnum( {
     Asc:  { value: 'asc' },
     Dae:  { value: 'dae' },
     Dbf:  { value: 'dbf' },
@@ -159,7 +161,7 @@ const FileFormat = /*#__PURE__*/toEnum( {
  * @description HttpStatusCode contains all http status code available to check and process correctly server response.
  * @see {@link https://en.wikipedia.org/wiki/List_of_HTTP_status_codes} for further information.
  */
-const HttpStatusCode = /*#__PURE__*/toEnum( {
+const HttpStatusCode = /*#__PURE__*/utils.toEnum( {
 
     // 100
     Continue:           { value: 100 },
@@ -264,7 +266,7 @@ const HttpStatusCode = /*#__PURE__*/toEnum( {
  * @description HttpVerb contains the CRUD actions with corresponding http verb to request an itee server.
  * @see {@link https://en.wikipedia.org/wiki/Create,_read,_update_and_delete} for further information.
  */
-const HttpVerb = /*#__PURE__*/toEnum( {
+const HttpVerb = /*#__PURE__*/utils.toEnum( {
     Create: { value: 'PUT' },
     Read:   { value: 'POST' },
     Update: { value: 'PATCH' },
@@ -282,7 +284,7 @@ const HttpVerb = /*#__PURE__*/toEnum( {
  * @type {Keys}
  * @description Keys contains common keyboard key values, this allow to write semantic code instead of integer when dealing with key codes.
  */
-const Keys = /*#__PURE__*/toEnum( {
+const Keys = /*#__PURE__*/utils.toEnum( {
     BACKSPACE:            { value: 8 },
     TAB:                  { value: 9 },
     ENTER:                { value: 13 },
@@ -392,7 +394,7 @@ const Keys = /*#__PURE__*/toEnum( {
  * @type {MimeType}
  * @description Todo...
  */
-const MimeType = /*#__PURE__*/toEnum( {} );
+const MimeType = /*#__PURE__*/utils.toEnum( {} );
 
 /**
  * @typedef {Enum} Mouse
@@ -405,7 +407,7 @@ const MimeType = /*#__PURE__*/toEnum( {} );
  * @type {Mouse}
  * @description This Mouse Enum expose 4 common state of mouse button values (Wheel, Left, Middle and Right), this allow to write semantic code instead of integer when dealing with mouse button codes.
  */
-const Mouse = /*#__PURE__*/toEnum( {
+const Mouse = /*#__PURE__*/utils.toEnum( {
     Wheel:  { value: -1 },
     Left:   { value: 0 },
     Middle: { value: 1 },
@@ -426,7 +428,7 @@ const Mouse = /*#__PURE__*/toEnum( {
  * @description ResponseType allow to filter wich type of response is recieved from the server.
  * @see {@link https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/responseType} for further information.
  */
-const ResponseType = /*#__PURE__*/toEnum( {
+const ResponseType = /*#__PURE__*/utils.toEnum( {
     ArrayBuffer: { value: 'arraybuffer' },
     Blob:        { value: 'blob' },
     Document:    { value: 'document' },
@@ -437,7 +439,7 @@ const ResponseType = /*#__PURE__*/toEnum( {
 
 /**
  * @class
- * @classdesc TStore is a simple javascript object whose purpose is to store some ket/value data to future usage. It could be enable/disable.
+ * @classdesc Store is a simple javascript object whose purpose is to store some ket/value data to future usage. It could be enable/disable.
  *
  * @example {@lang javascript}
  * var cache = new TCache()
@@ -447,7 +449,7 @@ const ResponseType = /*#__PURE__*/toEnum( {
  * @author [Tristan Valcke]{@link https://github.com/Itee}
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  */
-class TStore {
+class Store {
 
     /**
      * @constructor
@@ -488,9 +490,9 @@ class TStore {
         const memberName = 'Collection';
         const expect     = 'Expect an object.';
 
-        if ( isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-        if ( isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-        if ( isNotObject( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+        if ( validators.isNotObject( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
         this._collection = value;
 
@@ -509,9 +511,9 @@ class TStore {
         const memberName = 'Allow override';
         const expect     = 'Expect a boolean.';
 
-        if ( isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-        if ( isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-        if ( isNotBoolean( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+        if ( validators.isNotBoolean( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
         this._allowOverride = value;
 
@@ -530,9 +532,9 @@ class TStore {
         const memberName = 'Keys validators';
         const expect     = 'Expect an array of TValidator or an empty array.';
 
-        if ( isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-        if ( isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-        if ( isNotArray( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+        if ( validators.isNotArray( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
         this._keyValidators = value;
 
@@ -549,9 +551,9 @@ class TStore {
         const memberName = 'Values validators';
         const expect     = 'Expect an array of TValidator or an empty array.';
 
-        if ( isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-        if ( isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-        if ( isNotArray( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+        if ( validators.isNotArray( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
         this._valueValidators = value;
 
@@ -580,18 +582,18 @@ class TStore {
      * @param validators
      * @private
      */
-    static _validate( value, validators ) {
+    static _validate( value, validators$1 ) {
 
-        for ( let validatorIndex = 0, numberOfValidators = validators.length ; validatorIndex < numberOfValidators ; validatorIndex++ ) {
+        for ( let validatorIndex = 0, numberOfValidators = validators$1.length ; validatorIndex < numberOfValidators ; validatorIndex++ ) {
 
-            let validator = validators[ validatorIndex ];
+            let validator = validators$1[ validatorIndex ];
 
             if ( !validator.validator( value ) ) {
 
                 const error = validator.error;
-                if ( isString( error ) ) {
+                if ( validators.isString( error ) ) {
                     throw new TypeError( error )
-                } else if ( isFunction( error ) ) {
+                } else if ( validators.isFunction( error ) ) {
                     throw new TypeError( error( value ) )
                 } else {
                     throw new TypeError( `${ value } is invalid.` )
@@ -605,7 +607,7 @@ class TStore {
     /**
      *
      * @param value
-     * @return {TStore} The current instance (this)
+     * @return {Store} The current instance (this)
      */
     setCollection( value ) {
 
@@ -617,7 +619,7 @@ class TStore {
     /**
      *
      * @param value
-     * @return {TStore} The current instance (this)
+     * @return {Store} The current instance (this)
      */
     setAllowOverride( value ) {
 
@@ -629,7 +631,7 @@ class TStore {
     /**
      *
      * @param value
-     * @return {TStore} The current instance (this)
+     * @return {Store} The current instance (this)
      */
     setKeyValidators( value ) {
 
@@ -641,7 +643,7 @@ class TStore {
     /**
      *
      * @param value
-     * @return {TStore} The current instance (this)
+     * @return {Store} The current instance (this)
      */
     setValueValidators( value ) {
 
@@ -658,7 +660,7 @@ class TStore {
      * @param {*} key
      * @param {*} value
      * @param {Boolean} force
-     * @return {TStore} The current instance (this)
+     * @return {Store} The current instance (this)
      */
     add( key, value, force = false ) {
 
@@ -666,8 +668,8 @@ class TStore {
             throw new TypeError( `Item with key (${ key }) already exist in collection !` )
         }
 
-        TStore._validate( key, this._keyValidators );
-        TStore._validate( value, this._valueValidators );
+        Store._validate( key, this._keyValidators );
+        Store._validate( value, this._valueValidators );
 
         this._collection[ key ] = value;
 
@@ -682,7 +684,7 @@ class TStore {
      */
     contain( key ) {
 
-        return isNotUndefined( this._collection[ key ] )
+        return validators.isNotUndefined( this._collection[ key ] )
 
     }
 
@@ -702,7 +704,7 @@ class TStore {
      * Remove to value from the cache. Does nothing if the key does not exist.
      *
      * @param key
-     * @return {TStore} The current instance (this)
+     * @return {Store} The current instance (this)
      */
     remove( key ) {
 
@@ -714,7 +716,7 @@ class TStore {
 
     /**
      * Clear the cache and reset collection to an empty object.
-     * @return {TStore} The current instance (this)
+     * @return {Store} The current instance (this)
      */
     clear() {
 
@@ -730,12 +732,12 @@ class TStore {
  * @class
  * @classdesc The abstract class to create factory
  * @abstract
- * @extends TStore
+ * @extends Store
  *
  * @author [Tristan Valcke]{@link https://github.com/Itee}
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  */
-class TAbstractFactory extends TStore {
+class AbstractFactory extends Store {
 
     /**
      * @constructor
@@ -767,13 +769,13 @@ class TAbstractFactory extends TStore {
 
 /**
  * @class
- * @classdesc The TCloningFactory is a kind a factory that performe instanciation by cloning a base instance.
- * @extends TAbstractFactory
+ * @classdesc The CloningFactory is a kind a factory that performe instanciation by cloning a base instance.
+ * @extends AbstractFactory
  *
  * @author [Tristan Valcke]{@link https://github.com/Itee}
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  */
-class TCloningFactory extends TAbstractFactory {
+class CloningFactory extends AbstractFactory {
 
     /**
      * @param parameters
@@ -802,13 +804,13 @@ class TCloningFactory extends TAbstractFactory {
 
 /**
  * @class
- * @classdesc The TInstancingFactory is a kind a factory that performe instanciation based on registred constructor.
- * @extends TAbstractFactory
+ * @classdesc The InstancingFactory is a kind a factory that performe instanciation based on registred constructor.
+ * @extends AbstractFactory
  *
  * @author [Tristan Valcke]{@link https://github.com/Itee}
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  */
-class TInstancingFactory extends TAbstractFactory {
+class InstancingFactory extends AbstractFactory {
 
     /**
      * The ctor description
@@ -842,14 +844,14 @@ class TInstancingFactory extends TAbstractFactory {
 
 /**
  * @class
- * @classdesc TKeyboardController allow single source of thruth for keyboard state checking (based on Lee Stemkoski work).
- * See TKeyboardController.k object data below for names of keys whose state can be polled
+ * @classdesc KeyboardController allow single source of thruth for keyboard state checking (based on Lee Stemkoski work).
+ * See KeyboardController.k object data below for names of keys whose state can be polled
  *
  * @author [Tristan Valcke]{@link https://github.com/Itee}
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  * @example {@lang javascript}
  * // (1) create a global variable:
- * var keyboard = new TKeyboardController();
+ * var keyboard = new KeyboardController();
  *
  * // (2) during main loop:
  * keyboard.update();
@@ -859,7 +861,7 @@ class TInstancingFactory extends TAbstractFactory {
  * keyboard.pressed("A") -- true as long as key is being pressed
  * keyboard.up("A")      -- true for one update cycle after key is released
  */
-class TKeyboardController {
+class KeyboardController {
 
     /**
      *
@@ -874,8 +876,8 @@ class TKeyboardController {
         //         }
 
         // bind keyEvents
-        document.addEventListener( 'keydown', TKeyboardController.onKeyDown, false );
-        document.addEventListener( 'keyup', TKeyboardController.onKeyUp, false );
+        document.addEventListener( 'keydown', KeyboardController.onKeyDown, false );
+        document.addEventListener( 'keyup', KeyboardController.onKeyUp, false );
 
     }
     /**
@@ -884,8 +886,8 @@ class TKeyboardController {
      * @return {string}
      */
     static keyName( keyCode ) {
-        return ( TKeyboardController.k[ keyCode ] !== null ) ?
-               TKeyboardController.k[ keyCode ] :
+        return ( KeyboardController.k[ keyCode ] !== null ) ?
+               KeyboardController.k[ keyCode ] :
                String.fromCharCode( keyCode )
     }
     /**
@@ -893,9 +895,9 @@ class TKeyboardController {
      * @param event
      */
     static onKeyUp( event ) {
-        var key = TKeyboardController.keyName( event.keyCode );
-        if ( TKeyboardController.status[ key ] ) {
-            TKeyboardController.status[ key ].pressed = false;
+        var key = KeyboardController.keyName( event.keyCode );
+        if ( KeyboardController.status[ key ] ) {
+            KeyboardController.status[ key ].pressed = false;
         }
     }
     /**
@@ -903,9 +905,9 @@ class TKeyboardController {
      * @param event
      */
     static onKeyDown( event ) {
-        var key = TKeyboardController.keyName( event.keyCode );
-        if ( !TKeyboardController.status[ key ] ) {
-            TKeyboardController.status[ key ] = {
+        var key = KeyboardController.keyName( event.keyCode );
+        if ( !KeyboardController.status[ key ] ) {
+            KeyboardController.status[ key ] = {
                 down:              false,
                 pressed:           false,
                 up:                false,
@@ -917,25 +919,25 @@ class TKeyboardController {
      *
      */
     update() {
-        for ( var key in TKeyboardController.status ) {
+        for ( var key in KeyboardController.status ) {
             // insure that every keypress has "down" status exactly once
-            if ( !TKeyboardController.status[ key ].updatedPreviously ) {
-                TKeyboardController.status[ key ].down              = true;
-                TKeyboardController.status[ key ].pressed           = true;
-                TKeyboardController.status[ key ].updatedPreviously = true;
+            if ( !KeyboardController.status[ key ].updatedPreviously ) {
+                KeyboardController.status[ key ].down              = true;
+                KeyboardController.status[ key ].pressed           = true;
+                KeyboardController.status[ key ].updatedPreviously = true;
             } else { // updated previously
-                TKeyboardController.status[ key ].down = false;
+                KeyboardController.status[ key ].down = false;
             }
 
             // key has been flagged as "up" since last update
-            if ( TKeyboardController.status[ key ].up ) {
-                delete TKeyboardController.status[ key ];
+            if ( KeyboardController.status[ key ].up ) {
+                delete KeyboardController.status[ key ];
                 continue // move on to next key
             }
 
-            if ( !TKeyboardController.status[ key ].pressed ) // key released
+            if ( !KeyboardController.status[ key ].pressed ) // key released
             {
-                TKeyboardController.status[ key ].up = true;
+                KeyboardController.status[ key ].up = true;
             }
         }
     }
@@ -946,7 +948,7 @@ class TKeyboardController {
      * @return {*}
      */
     down( keyName ) {
-        return ( TKeyboardController.status[ keyName ] && TKeyboardController.status[ keyName ].down )
+        return ( KeyboardController.status[ keyName ] && KeyboardController.status[ keyName ].down )
     }
 
     /**
@@ -955,7 +957,7 @@ class TKeyboardController {
      * @return {*|pressed|boolean}
      */
     pressed( keyName ) {
-        return ( TKeyboardController.status[ keyName ] && TKeyboardController.status[ keyName ].pressed )
+        return ( KeyboardController.status[ keyName ] && KeyboardController.status[ keyName ].pressed )
     }
 
     /**
@@ -964,7 +966,7 @@ class TKeyboardController {
      * @return {*}
      */
     up( keyName ) {
-        return ( TKeyboardController.status[ keyName ] && TKeyboardController.status[ keyName ].up )
+        return ( KeyboardController.status[ keyName ] && KeyboardController.status[ keyName ].up )
     }
 
     /**
@@ -972,10 +974,10 @@ class TKeyboardController {
      */
     debug() {
         var list = 'Keys active: ';
-        for ( var arg in TKeyboardController.status ) {
+        for ( var arg in KeyboardController.status ) {
             list += ' ' + arg;
         }
-        DefaultLogger.log( list );
+        core.DefaultLogger.log( list );
     }
 
 }
@@ -984,24 +986,24 @@ class TKeyboardController {
  *
  * @type {Keys}
  */
-TKeyboardController.k = Keys;
+KeyboardController.k = Keys;
 
 /**
  *
  * @type {{}}
  */
-TKeyboardController.status = {};
+KeyboardController.status = {};
 
 /* eslint-env browser */
 
 /**
  * @class
- * @classdesc TMouseController allow single source of thruth for mouse state checking
+ * @classdesc MouseController allow single source of thruth for mouse state checking
  * @author [Tristan Valcke]{@link https://github.com/Itee}
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  * @example
  * (1) create a global variable:
- *      var keyboard = new TKeyboardController();
+ *      var keyboard = new KeyboardController();
  * (2) during main loop:
  *       keyboard.update();
  * (3) check state of keys:
@@ -1009,9 +1011,9 @@ TKeyboardController.status = {};
  *       keyboard.pressed("A") -- true as long as key is being pressed
  *       keyboard.up("A")      -- true for one update cycle after key is released
  *
- *  See TKeyboardController.k object data below for names of keys whose state can be polled
+ *  See KeyboardController.k object data below for names of keys whose state can be polled
  */
-class TMouseController {
+class MouseController {
 
     /**
      * @constructor
@@ -1022,9 +1024,9 @@ class TMouseController {
 
 }
 
-//import { DefaultBinarySerializer } from './TBinarySerializer'
+//import { DefaultBinarySerializer } from './BinarySerializer'
 
-class TBinaryConverter {
+class BinaryConverter {
 
     constructor( targetType, serializer = null ) {
 //    constructor ( targetType, serializer = DefaultBinarySerializer ) {
@@ -1036,7 +1038,7 @@ class TBinaryConverter {
 
     /**
      *
-     * @param {TBinaryWriter} writer
+     * @param {BinaryWriter} writer
      * @param instance
      * @param options
      */
@@ -1044,7 +1046,7 @@ class TBinaryConverter {
 
     /**
      *
-     * @param {TBinaryReader} reader
+     * @param {BinaryReader} reader
      * @param options
      * @returns {*}
      */
@@ -1067,7 +1069,7 @@ class TBinaryConverter {
  * @type {Endianness}
  * @description Endianness enum allow semantic usage.
  */
-const Endianness = /*#__PURE__*/toEnum( {
+const Endianness = /*#__PURE__*/utils.toEnum( {
     Little: true,
     Big:    false
 } );
@@ -1083,7 +1085,7 @@ const Endianness = /*#__PURE__*/toEnum( {
  * @type {Byte}
  * @description Byte allow semantic meaning of quantity of bytes based on power of two.
  */
-const Byte = /*#__PURE__*/toEnum( {
+const Byte = /*#__PURE__*/utils.toEnum( {
     One:   1,
     Two:   2,
     Four:  4,
@@ -1093,12 +1095,12 @@ const Byte = /*#__PURE__*/toEnum( {
 
 /**
  * @class
- * @classdesc TBinaryReader is design to perform fast binary read/write
+ * @classdesc BinaryReader is design to perform fast binary read/write
  *
  * @author [Tristan Valcke]{@link https://github.com/Itee}
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  */
-class TBinaryReader {
+class BinaryReader {
 
     /**
      * @constructor
@@ -1149,9 +1151,9 @@ class TBinaryReader {
         const memberName = 'Buffer';
         const expect     = 'Expect an instance of ArrayBuffer.';
 
-        if ( isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-        if ( isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-        if ( isNotArrayBuffer( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+        if ( validators.isNotArrayBuffer( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
         this._buffer = value;
         this._offset = 0;
@@ -1174,9 +1176,9 @@ class TBinaryReader {
         const memberName = 'Offset';
         const expect     = 'Expect a number.';
 
-        if ( isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-        if ( isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-        if ( isNotNumber( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+        if ( validators.isNotNumber( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
         this._offset = value;
 
@@ -1197,9 +1199,9 @@ class TBinaryReader {
         const memberName = 'Length';
         const expect     = 'Expect a number.';
 
-        if ( isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-        if ( isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-        if ( isNotNumber( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+        if ( validators.isNotNumber( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
         this._length = value;
 
@@ -1220,9 +1222,9 @@ class TBinaryReader {
         const memberName = 'Endianness';
         const expect     = 'Expect a boolean.';
 
-        if ( isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-        if ( isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-        if ( isNotBoolean( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+        if ( validators.isNotBoolean( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
         this._endianness = value;
     }
@@ -1232,7 +1234,7 @@ class TBinaryReader {
      * @param buffer
      * @param offset
      * @param length
-     * @returns {TBinaryReader}
+     * @returns {BinaryReader}
      */
     setBuffer( buffer, offset, length ) {
 
@@ -1247,7 +1249,7 @@ class TBinaryReader {
     /**
      *
      * @param value
-     * @returns {TBinaryReader}
+     * @returns {BinaryReader}
      */
     setOffset( value ) {
 
@@ -1259,7 +1261,7 @@ class TBinaryReader {
     /**
      *
      * @param value
-     * @returns {TBinaryReader}
+     * @returns {BinaryReader}
      */
     setLength( value ) {
 
@@ -1271,7 +1273,7 @@ class TBinaryReader {
     /**
      *
      * @param endianness
-     * @returns {TBinaryReader}
+     * @returns {BinaryReader}
      */
     setEndianness( endianness ) {
 
@@ -2071,9 +2073,9 @@ class TBinaryReader {
 
 }
 
-// import { DefaultBinarySerializer } from '../TBinarySerializer'
+// import { DefaultBinarySerializer } from '../BinarySerializer'
 
-class ArrayBinaryConverter extends TBinaryConverter {
+class ArrayBinaryConverter extends BinaryConverter {
     constructor( serializer ) { super( Array, serializer ); }
 
     to( writer, instance, options = {} ) {
@@ -2106,7 +2108,7 @@ class ArrayBinaryConverter extends TBinaryConverter {
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  */
 
-class BooleanBinaryConverter extends TBinaryConverter {
+class BooleanBinaryConverter extends BinaryConverter {
 
     constructor( serializer ) { super( Boolean, serializer ); }
 
@@ -2123,9 +2125,9 @@ class BooleanBinaryConverter extends TBinaryConverter {
     }
 }
 
-// import { DefaultBinarySerializer } from '../TBinarySerializer'
+// import { DefaultBinarySerializer } from '../BinarySerializer'
 
-class DateBinaryConverter extends TBinaryConverter {
+class DateBinaryConverter extends BinaryConverter {
     constructor( serializer ) { super( Date, serializer ); }
 
     to( writer, instance, options = {} ) {
@@ -2141,7 +2143,7 @@ class DateBinaryConverter extends TBinaryConverter {
     }
 }
 
-class NullBinaryConverter extends TBinaryConverter {
+class NullBinaryConverter extends BinaryConverter {
     constructor( serializer ) { super( null, serializer ); }
 
     to( writer, instance, options = {} ) {}
@@ -2151,7 +2153,7 @@ class NullBinaryConverter extends TBinaryConverter {
     }
 }
 
-class NumberBinaryConverter extends TBinaryConverter {
+class NumberBinaryConverter extends BinaryConverter {
     constructor( serializer ) { super( Number, serializer ); }
 
     to( writer, instance, options = {} ) {
@@ -2163,9 +2165,9 @@ class NumberBinaryConverter extends TBinaryConverter {
     }
 }
 
-// import { DefaultBinarySerializer } from '../TBinarySerializer'
+// import { DefaultBinarySerializer } from '../BinarySerializer'
 
-class ObjectBinaryConverter extends TBinaryConverter {
+class ObjectBinaryConverter extends BinaryConverter {
     constructor( subType, serializer ) { super( subType || Object, serializer ); }
 
     to( writer, instance, options = {} ) {
@@ -2229,7 +2231,7 @@ class ObjectBinaryConverter extends TBinaryConverter {
         //            writer.setUint32( key.length )
         //            writer.setString( key )
         //
-        //            TBinarySerializer.serialize( instance[ key ] )
+        //            BinarySerializer.serialize( instance[ key ] )
         //        }
 
     }
@@ -2251,9 +2253,9 @@ class ObjectBinaryConverter extends TBinaryConverter {
             //            const descriptor = descriptors[ keyName ]
             //
             //            if ( descriptor.writable ) {
-            //                instance[ keyName ] = TBinarySerializer._deserialize()
+            //                instance[ keyName ] = BinarySerializer._deserialize()
             //            } else {
-            //                var deseri = TBinarySerializer._deserialize()
+            //                var deseri = BinarySerializer._deserialize()
             //            }
         }
         return instance
@@ -2261,7 +2263,7 @@ class ObjectBinaryConverter extends TBinaryConverter {
     }
 }
 
-class RegExBinaryConverter extends TBinaryConverter {
+class RegExBinaryConverter extends BinaryConverter {
     constructor( serializer ) { super( RegExp, serializer ); }
 
     from( reader, options = {} ) {
@@ -2274,7 +2276,7 @@ class RegExBinaryConverter extends TBinaryConverter {
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  */
 
-class StringBinaryConverter extends TBinaryConverter {
+class StringBinaryConverter extends BinaryConverter {
 
     constructor( serializer ) { super( String, serializer ); }
 
@@ -2293,7 +2295,7 @@ class StringBinaryConverter extends TBinaryConverter {
     }
 }
 
-class UndefinedBinaryConverter extends TBinaryConverter {
+class UndefinedBinaryConverter extends BinaryConverter {
     constructor( serializer ) { super( null, serializer ); }
 
     to( writer, instance, options = {} ) {}
@@ -2308,7 +2310,7 @@ class UndefinedBinaryConverter extends TBinaryConverter {
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  */
 
-class TBinaryWriter {
+class BinaryWriter {
 
     constructor( {
         buffer = new ArrayBuffer( 1024 ),
@@ -2339,9 +2341,9 @@ class TBinaryWriter {
         const memberName = 'Buffer';
         const expect     = 'Expect an instance of ArrayBuffer.';
 
-        if ( isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-        if ( isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-        if ( isNotArrayBuffer( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+        if ( validators.isNotArrayBuffer( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
         this._buffer = value;
         this._offset = 0;
@@ -2362,9 +2364,9 @@ class TBinaryWriter {
         const memberName = 'Offset';
         const expect     = 'Expect a number.';
 
-        if ( isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-        if ( isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-        if ( isNotNumber( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+        if ( validators.isNotNumber( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
         this._offset = value;
 
@@ -2383,9 +2385,9 @@ class TBinaryWriter {
         const memberName = 'Length';
         const expect     = 'Expect a number.';
 
-        if ( isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-        if ( isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-        if ( isNotNumber( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+        if ( validators.isNotNumber( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
         this._length = value;
 
@@ -2404,9 +2406,9 @@ class TBinaryWriter {
         const memberName = 'Endianness';
         const expect     = 'Expect a boolean.';
 
-        if ( isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-        if ( isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-        if ( isNotBoolean( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+        if ( validators.isNotBoolean( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
         this._endianness = value;
     }
@@ -2415,7 +2417,7 @@ class TBinaryWriter {
      * @param buffer
      * @param offset
      * @param length
-     * @returns {TBinaryReader}
+     * @returns {BinaryReader}
      */
     setBuffer( buffer, offset, length ) {
 
@@ -2430,7 +2432,7 @@ class TBinaryWriter {
     /**
      *
      * @param value
-     * @returns {TBinaryReader}
+     * @returns {BinaryReader}
      */
     setOffset( value ) {
 
@@ -2442,7 +2444,7 @@ class TBinaryWriter {
     /**
      *
      * @param value
-     * @returns {TBinaryReader}
+     * @returns {BinaryReader}
      */
     setLength( value ) {
 
@@ -2454,7 +2456,7 @@ class TBinaryWriter {
     /**
      *
      * @param endianess
-     * @returns {TBinaryReader}
+     * @returns {BinaryReader}
      */
     setEndianess( endianess ) {
 
@@ -2751,7 +2753,7 @@ const BinaryType = {
 };
 
 function isDate( value ) {
-    if ( isNotDefined( value ) ) {
+    if ( validators.isNotDefined( value ) ) {
         return false
     }
 
@@ -2772,19 +2774,19 @@ function isDate( value ) {
 }
 
 function isRegEx( value ) {
-    if ( isNotDefined( value ) ) {
+    if ( validators.isNotDefined( value ) ) {
         return false
     }
 
     return value instanceof RegExp
 }
 
-class TBinarySerializer {
+class BinarySerializer {
 
     constructor() {
 
-        this.reader = new TBinaryReader();
-        this.writer = new TBinaryWriter();
+        this.reader = new BinaryReader();
+        this.writer = new BinaryWriter();
 
         this.converters = new Map( [
             [ BinaryType.Null, new NullBinaryConverter( this ) ],
@@ -2850,7 +2852,7 @@ class TBinarySerializer {
             this.writer.setString( ctorName );
 
             if ( !converter.has( ctorName ) ) {
-                console.info( `Need to create new converter for ${ ctorName } serialization. The serialization of this class could be optimized using it's own dedicated serializer that extend TBinaryConverter and add it to serializer converters.` );
+                console.info( `Need to create new converter for ${ ctorName } serialization. The serialization of this class could be optimized using it's own dedicated serializer that extend BinaryConverter and add it to serializer converters.` );
                 converter.set( ctorName, new ObjectBinaryConverter( ctor, this ) );
             }
             converter = converter.get( ctorName );
@@ -2862,23 +2864,23 @@ class TBinarySerializer {
     }
     _getBinaryTypeOf( instance ) {
         let binaryType;
-        if ( isNull( instance ) ) {
+        if ( validators.isNull( instance ) ) {
             binaryType = BinaryType.Null;
-        } else if ( isUndefined( instance ) ) {
+        } else if ( validators.isUndefined( instance ) ) {
             binaryType = BinaryType.Undefined;
-        } else if ( isBoolean( instance ) ) {
+        } else if ( validators.isBoolean( instance ) ) {
             binaryType = BinaryType.Boolean;
-        } else if ( isNumber( instance ) ) {
+        } else if ( validators.isNumber( instance ) ) {
             binaryType = BinaryType.Number;
-        } else if ( isString( instance ) ) {
+        } else if ( validators.isString( instance ) ) {
             binaryType = BinaryType.String;
         } else if ( isDate( instance ) ) {
             binaryType = BinaryType.Date;
         } else if ( isRegEx( instance ) ) {
             binaryType = BinaryType.RegEx;
-        } else if ( isArray( instance ) ) {
+        } else if ( validators.isArray( instance ) ) {
             binaryType = BinaryType.Array;
-        } else if ( isObject( instance ) ) { // Todo: care it should be isPlainObject !!!
+        } else if ( validators.isObject( instance ) ) { // Todo: care it should be isPlainObject !!!
             binaryType = BinaryType.Object;
         } else { // UserDefined check in registered converters
             binaryType = BinaryType.UserDefined;
@@ -2888,7 +2890,7 @@ class TBinarySerializer {
     }
 
     deserialize( buffer ) {
-        if ( isNotDefined( buffer ) || buffer.length === 0 ) { return }
+        if ( validators.isNotDefined( buffer ) || buffer.length === 0 ) { return }
 
         // Reset writer buffer
         this.reader.setBuffer( buffer, 0, buffer.length );
@@ -2917,7 +2919,7 @@ class TBinarySerializer {
             //            const ctorName = this.reader.getString( ctorNameLength )
             //
             //            if ( !converter.has( ctorName ) ) {
-            //                console.info( `Need to create new converter for ${ ctorName } serialization. The serialization of this class could be optimized using it's own dedicated serializer that extend TBinaryConverter and add it to serializer
+            //                console.info( `Need to create new converter for ${ ctorName } serialization. The serialization of this class could be optimized using it's own dedicated serializer that extend BinaryConverter and add it to serializer
             // converters.` ) converter.set( ctorName, new ObjectBinaryConverter( ctor ) ) } converter = converter.get( ctorName )
         }
 
@@ -2947,20 +2949,20 @@ class TBinarySerializer {
 
 }
 
-const binarySerializerInstance = /*#__PURE__*/new TBinarySerializer();
+const binarySerializerInstance = /*#__PURE__*/new BinarySerializer();
 
 /**
  * @author [Tristan Valcke]{@link https://github.com/Itee}
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  *
- * @class TDataBaseManager
+ * @class DatabaseManager
  * @classdesc The base class of database managers. Give the basic interface about database call.
  *
  * @requires {@link HttpVerb}
  * @requires {@link ResponseType}
  * @requires {@link HttpStatusCode}
  * @requires {@link TOrchestrator}
- * @requires {@link TStore}
+ * @requires {@link Store}
  *
  * @example Todo
  *
@@ -2990,7 +2992,7 @@ const Generate = new IdGenerator();
  *
  * @type {ReadonlyArray<unknown>}
  */
-const RequestType = /*#__PURE__*/toEnum( {
+const RequestType = /*#__PURE__*/utils.toEnum( {
     CreateOne:   0,
     CreateMany:  1,
     ReadOne:     2,
@@ -3010,7 +3012,7 @@ const RequestType = /*#__PURE__*/toEnum( {
 /**
  * @class
  */
-class TDataBaseManager {
+class DatabaseManager {
 
     /**
      *
@@ -3025,7 +3027,7 @@ class TDataBaseManager {
                 bunchSize:              500,
                 requestAggregationTime: 200,
                 requestsConcurrency:    6,
-                logger:                 DefaultLogger
+                logger:                 core.DefaultLogger
             }, ...parameters
         };
 
@@ -3036,7 +3038,7 @@ class TDataBaseManager {
         this.requestsConcurrency    = _parameters.requestsConcurrency;
         this.logger                 = _parameters.logger;
 
-        this._cache                = new TStore();
+        this._cache                = new Store();
         this._waitingQueue         = [];
         this._aggregateQueue       = [];
         this._requestQueue         = [];
@@ -3051,8 +3053,8 @@ class TDataBaseManager {
      * @returns {number}
      */
     static get requestId() {
-        TDataBaseManager._requestId++;
-        return TDataBaseManager._requestId
+        DatabaseManager._requestId++;
+        return DatabaseManager._requestId
     }
     /**
      *
@@ -3064,11 +3066,11 @@ class TDataBaseManager {
 
     set basePath( value ) {
 
-        if ( isNull( value ) ) { throw new TypeError( 'Base path cannot be null ! Expect a non empty string.' ) }
-        if ( isUndefined( value ) ) { throw new TypeError( 'Base path cannot be undefined ! Expect a non empty string.' ) }
-        if ( isNotString( value ) ) { throw new TypeError( `Base path cannot be an instance of ${ value.constructor.name } ! Expect a non empty string.` ) }
-        if ( isEmptyString( value ) ) { throw new TypeError( 'Base path cannot be empty ! Expect a non empty string.' ) }
-        if ( isBlankString( value ) ) { throw new TypeError( 'Base path cannot contain only whitespace ! Expect a non empty string.' ) }
+        if ( validators.isNull( value ) ) { throw new TypeError( 'Base path cannot be null ! Expect a non empty string.' ) }
+        if ( validators.isUndefined( value ) ) { throw new TypeError( 'Base path cannot be undefined ! Expect a non empty string.' ) }
+        if ( validators.isNotString( value ) ) { throw new TypeError( `Base path cannot be an instance of ${ value.constructor.name } ! Expect a non empty string.` ) }
+        if ( validators.isEmptyString( value ) ) { throw new TypeError( 'Base path cannot be empty ! Expect a non empty string.' ) }
+        if ( validators.isBlankString( value ) ) { throw new TypeError( 'Base path cannot contain only whitespace ! Expect a non empty string.' ) }
 
         this._basePath = value;
 
@@ -3084,9 +3086,9 @@ class TDataBaseManager {
 
     set responseType( value ) {
 
-        if ( isNull( value ) ) { throw new Error( 'TDataBaseManager: responseType cannot be null !' ) }
-        if ( isNull( value ) ) { throw new TypeError( 'Response type cannot be null ! Expect a non empty string.' ) }
-        if ( isUndefined( value ) ) { throw new TypeError( 'Response type cannot be undefined ! Expect a non empty string.' ) }
+        if ( validators.isNull( value ) ) { throw new Error( 'DatabaseManager: responseType cannot be null !' ) }
+        if ( validators.isNull( value ) ) { throw new TypeError( 'Response type cannot be null ! Expect a non empty string.' ) }
+        if ( validators.isUndefined( value ) ) { throw new TypeError( 'Response type cannot be undefined ! Expect a non empty string.' ) }
         //        if ( !( value instanceof ResponseType ) ) { throw new TypeError( `Response type cannot be an instance of ${value.constructor.name} ! Expect a value from ResponseType enum.` ) }
 
         this._responseType = value;
@@ -3103,10 +3105,10 @@ class TDataBaseManager {
 
     set bunchSize( value ) {
 
-        if ( isNull( value ) ) { throw new TypeError( 'Bunch size cannot be null ! Expect a positive number.' ) }
-        if ( isUndefined( value ) ) { throw new TypeError( 'Bunch size cannot be undefined ! Expect a positive number.' ) }
-        if ( isNotNumber( value ) ) { throw new TypeError( `Bunch size cannot be an instance of ${ value.constructor.name } ! Expect a positive number.` ) }
-        if ( !isNumberPositive( value ) ) { throw new TypeError( `Bunch size cannot be lower or equal to zero ! Expect a positive number.` ) }
+        if ( validators.isNull( value ) ) { throw new TypeError( 'Bunch size cannot be null ! Expect a positive number.' ) }
+        if ( validators.isUndefined( value ) ) { throw new TypeError( 'Bunch size cannot be undefined ! Expect a positive number.' ) }
+        if ( validators.isNotNumber( value ) ) { throw new TypeError( `Bunch size cannot be an instance of ${ value.constructor.name } ! Expect a positive number.` ) }
+        if ( !validators.isNumberPositive( value ) ) { throw new TypeError( `Bunch size cannot be lower or equal to zero ! Expect a positive number.` ) }
 
         this._bunchSize = value;
 
@@ -3122,19 +3124,19 @@ class TDataBaseManager {
 
     set requestAggregationTime( value ) {
 
-        if ( isNull( value ) ) {
+        if ( validators.isNull( value ) ) {
             throw new TypeError( 'Requests aggregation time cannot be null ! Expect a positive number.' )
         }
 
-        if ( isUndefined( value ) ) {
+        if ( validators.isUndefined( value ) ) {
             throw new TypeError( 'Requests aggregation time cannot be undefined ! Expect a positive number.' )
         }
 
-        if ( isNotNumber( value ) ) {
+        if ( validators.isNotNumber( value ) ) {
             throw new TypeError( `Requests aggregation time cannot be an instance of ${ value.constructor.name } ! Expect a positive number.` )
         }
 
-        if ( isNumberNegative( value ) ) {
+        if ( validators.isNumberNegative( value ) ) {
             throw new TypeError( 'Requests aggregation time cannot be lower or equal to zero ! Expect a positive number.' )
         }
 
@@ -3152,19 +3154,19 @@ class TDataBaseManager {
 
     set requestsConcurrency( value ) {
 
-        if ( isNull( value ) ) {
+        if ( validators.isNull( value ) ) {
             throw new TypeError( 'Minimum of simultaneous request cannot be null ! Expect a positive number.' )
         }
 
-        if ( isUndefined( value ) ) {
+        if ( validators.isUndefined( value ) ) {
             throw new TypeError( 'Minimum of simultaneous request cannot be undefined ! Expect a positive number.' )
         }
 
-        if ( isNotNumber( value ) ) {
+        if ( validators.isNotNumber( value ) ) {
             throw new TypeError( `Minimum of simultaneous request cannot be an instance of ${ value.constructor.name } ! Expect a positive number.` )
         }
 
-        if ( isZero( value ) || isNumberNegative( value ) ) {
+        if ( validators.isZero( value ) || validators.isNumberNegative( value ) ) {
             throw new TypeError( 'Minimum of simultaneous request cannot be lower or equal to zero ! Expect a positive number.' )
         }
 
@@ -3182,9 +3184,9 @@ class TDataBaseManager {
 
     set logger( value ) {
 
-        if ( isNull( value ) ) { throw new TypeError( 'Progress manager cannot be null ! Expect an instance of TProgressManager.' ) }
-        if ( isUndefined( value ) ) { throw new TypeError( 'Progress manager cannot be undefined ! Expect an instance of TProgressManager.' ) }
-        if ( !( value instanceof TLogger ) ) { throw new TypeError( `Progress manager cannot be an instance of ${ value.constructor.name } ! Expect an instance of TProgressManager.` ) }
+        if ( validators.isNull( value ) ) { throw new TypeError( 'Progress manager cannot be null ! Expect an instance of TProgressManager.' ) }
+        if ( validators.isUndefined( value ) ) { throw new TypeError( 'Progress manager cannot be undefined ! Expect an instance of TProgressManager.' ) }
+        if ( !( value instanceof core.TLogger ) ) { throw new TypeError( `Progress manager cannot be an instance of ${ value.constructor.name } ! Expect an instance of TProgressManager.` ) }
 
         this._logger = value;
 
@@ -3193,7 +3195,7 @@ class TDataBaseManager {
     /**
      *
      * @param value
-     * @returns {TDataBaseManager}
+     * @returns {DatabaseManager}
      */
     setBasePath( value ) {
 
@@ -3205,7 +3207,7 @@ class TDataBaseManager {
     /**
      *
      * @param value
-     * @returns {TDataBaseManager}
+     * @returns {DatabaseManager}
      */
     setResponseType( value ) {
 
@@ -3217,7 +3219,7 @@ class TDataBaseManager {
     /**
      *
      * @param value
-     * @returns {TDataBaseManager}
+     * @returns {DatabaseManager}
      */
     setBunchSize( value ) {
 
@@ -3229,7 +3231,7 @@ class TDataBaseManager {
     /**
      *
      * @param value
-     * @returns {TDataBaseManager}
+     * @returns {DatabaseManager}
      */
     setRequestAggregationTime( value ) {
 
@@ -3241,7 +3243,7 @@ class TDataBaseManager {
     /**
      *
      * @param value
-     * @returns {TDataBaseManager}
+     * @returns {DatabaseManager}
      */
     setRequestsConcurrency( value ) {
 
@@ -3253,7 +3255,7 @@ class TDataBaseManager {
     /**
      *
      * @param value
-     * @returns {TDataBaseManager}
+     * @returns {DatabaseManager}
      */
     setLogger( value ) {
 
@@ -3360,9 +3362,9 @@ class TDataBaseManager {
      */
     create( data, onLoadCallback, onProgressCallback, onErrorCallback ) {
 
-        if ( isArray( data ) && isNotEmptyArray( data ) ) {
+        if ( validators.isArray( data ) && validators.isNotEmptyArray( data ) ) {
 
-            if ( isArrayOfSingleElement( data ) ) {
+            if ( validators.isArrayOfSingleElement( data ) ) {
 
                 this._createOne( data[ 0 ], onLoadCallback, onProgressCallback, onErrorCallback );
 
@@ -3372,13 +3374,13 @@ class TDataBaseManager {
 
             }
 
-        } else if ( isObject( data ) && isNotEmptyObject( data ) ) {
+        } else if ( validators.isObject( data ) && validators.isNotEmptyObject( data ) ) {
 
             this._createOne( data, onLoadCallback, onProgressCallback, onErrorCallback );
 
         } else {
 
-            onErrorCallback( 'TDataBaseManager.create: Invalid data type, expect object or array of objects.' );
+            onErrorCallback( 'DatabaseManager.create: Invalid data type, expect object or array of objects.' );
 
         }
 
@@ -3394,13 +3396,13 @@ class TDataBaseManager {
      */
     read( condition, projection, onLoadCallback, onProgressCallback, onErrorCallback ) {
 
-        if ( isString( condition ) && isNotEmptyString( condition ) && isNotBlankString( condition ) ) {
+        if ( validators.isString( condition ) && validators.isNotEmptyString( condition ) && validators.isNotBlankString( condition ) ) {
 
             this._readOne( condition, projection, onLoadCallback, onProgressCallback, onErrorCallback );
 
-        } else if ( isArray( condition ) && isNotEmptyArray( condition ) ) {
+        } else if ( validators.isArray( condition ) && validators.isNotEmptyArray( condition ) ) {
 
-            if ( isArrayOfSingleElement( condition ) ) {
+            if ( validators.isArrayOfSingleElement( condition ) ) {
 
                 this._readOne( condition[ 0 ], projection, onLoadCallback, onProgressCallback, onErrorCallback );
 
@@ -3410,9 +3412,9 @@ class TDataBaseManager {
 
             }
 
-        } else if ( isObject( condition ) ) {
+        } else if ( validators.isObject( condition ) ) {
 
-            if ( isEmptyObject( condition ) ) {
+            if ( validators.isEmptyObject( condition ) ) {
 
                 this._readAll( projection, onLoadCallback, onProgressCallback, onErrorCallback );
 
@@ -3424,7 +3426,7 @@ class TDataBaseManager {
 
         } else {
 
-            onErrorCallback( 'TDataBaseManager.read: Invalid data type, expect string, object or array of objects.' );
+            onErrorCallback( 'DatabaseManager.read: Invalid data type, expect string, object or array of objects.' );
 
         }
 
@@ -3441,23 +3443,23 @@ class TDataBaseManager {
      */
     update( condition, update, onLoadCallback, onProgressCallback, onErrorCallback ) {
 
-        if ( isNotDefined( update ) ) {
-            onErrorCallback( 'TDataBaseManager.update: Update data cannot be null or undefined !' );
+        if ( validators.isNotDefined( update ) ) {
+            onErrorCallback( 'DatabaseManager.update: Update data cannot be null or undefined !' );
             return
         }
 
-        if ( isNotObject( update ) ) {
-            onErrorCallback( 'TDataBaseManager.update: Invalid update data type. Expect an object.' );
+        if ( validators.isNotObject( update ) ) {
+            onErrorCallback( 'DatabaseManager.update: Invalid update data type. Expect an object.' );
             return
         }
 
-        if ( isString( condition ) && isNotEmptyString( condition ) && isNotBlankString( condition ) ) {
+        if ( validators.isString( condition ) && validators.isNotEmptyString( condition ) && validators.isNotBlankString( condition ) ) {
 
             this._updateOne( condition, update, onLoadCallback, onProgressCallback, onErrorCallback );
 
-        } else if ( isArray( condition ) && isNotEmptyArray( condition ) ) {
+        } else if ( validators.isArray( condition ) && validators.isNotEmptyArray( condition ) ) {
 
-            if ( isArrayOfSingleElement( condition ) ) {
+            if ( validators.isArrayOfSingleElement( condition ) ) {
 
                 this._updateOne( condition[ 0 ], update, onLoadCallback, onProgressCallback, onErrorCallback );
 
@@ -3467,9 +3469,9 @@ class TDataBaseManager {
 
             }
 
-        } else if ( isObject( condition ) ) {
+        } else if ( validators.isObject( condition ) ) {
 
-            if ( isEmptyObject( condition ) ) {
+            if ( validators.isEmptyObject( condition ) ) {
 
                 this._updateAll( update, onLoadCallback, onProgressCallback, onErrorCallback );
 
@@ -3481,7 +3483,7 @@ class TDataBaseManager {
 
         } else {
 
-            onErrorCallback( 'TDataBaseManager.update: Invalid data type, expect string, object or array of objects.' );
+            onErrorCallback( 'DatabaseManager.update: Invalid data type, expect string, object or array of objects.' );
 
         }
 
@@ -3497,13 +3499,13 @@ class TDataBaseManager {
      */
     delete( condition, onLoadCallback, onProgressCallback, onErrorCallback ) {
 
-        if ( isString( condition ) && isNotEmptyString( condition ) && isNotBlankString( condition ) ) {
+        if ( validators.isString( condition ) && validators.isNotEmptyString( condition ) && validators.isNotBlankString( condition ) ) {
 
             this._deleteOne( condition, onLoadCallback, onProgressCallback, onErrorCallback );
 
-        } else if ( isArray( condition ) && isNotEmptyArray( condition ) ) {
+        } else if ( validators.isArray( condition ) && validators.isNotEmptyArray( condition ) ) {
 
-            if ( isArrayOfSingleElement( condition ) ) {
+            if ( validators.isArrayOfSingleElement( condition ) ) {
 
                 this._deleteOne( condition[ 0 ], onLoadCallback, onProgressCallback, onErrorCallback );
 
@@ -3513,9 +3515,9 @@ class TDataBaseManager {
 
             }
 
-        } else if ( isObject( condition ) ) {
+        } else if ( validators.isObject( condition ) ) {
 
-            if ( isEmptyObject( condition ) ) {
+            if ( validators.isEmptyObject( condition ) ) {
 
                 this._deleteAll( onLoadCallback, onProgressCallback, onErrorCallback );
 
@@ -3527,7 +3529,7 @@ class TDataBaseManager {
 
         } else {
 
-            onErrorCallback( 'TDataBaseManager.delete: Invalid data type, expect null, string, object or array of objects.' );
+            onErrorCallback( 'DatabaseManager.delete: Invalid data type, expect null, string, object or array of objects.' );
 
         }
 
@@ -3660,11 +3662,11 @@ class TDataBaseManager {
      */
     _onProgress( onProgressCallback, progressEvent ) {
 
-        if ( isDefined( this.logger ) ) {
+        if ( validators.isDefined( this.logger ) ) {
 
             this.logger.progress( progressEvent, onProgressCallback );
 
-        } else if ( isDefined( onProgressCallback ) ) {
+        } else if ( validators.isDefined( onProgressCallback ) ) {
 
             onProgressCallback( progressEvent );
 
@@ -3683,11 +3685,11 @@ class TDataBaseManager {
 
         this._closeRequest( request );
 
-        if ( isDefined( this.logger ) ) {
+        if ( validators.isDefined( this.logger ) ) {
 
             this.logger.error( errorEvent, onErrorCallback );
 
-        } else if ( isDefined( onErrorCallback ) ) {
+        } else if ( validators.isDefined( onErrorCallback ) ) {
 
             onErrorCallback( errorEvent );
 
@@ -3746,7 +3748,7 @@ class TDataBaseManager {
     }
 
     //// Data parsing
-    // Expect that methods were reimplemented when TDataBaseManager is inherited
+    // Expect that methods were reimplemented when DatabaseManager is inherited
 
     /**
      * Dispatch response to the correct handler in function of response type
@@ -3849,9 +3851,9 @@ class TDataBaseManager {
             const id          = ids[ idIndex ];
             const cachedValue = this._cache.get( id );
 
-            if ( isDefined( cachedValue ) ) {
+            if ( validators.isDefined( cachedValue ) ) {
                 results[ id ] = cachedValue;
-            } else if ( isNull( cachedValue ) ) { // In request
+            } else if ( validators.isNull( cachedValue ) ) { // In request
                 underRequest.push( id );
             } else {
                 toRequest.push( id );
@@ -3874,11 +3876,11 @@ class TDataBaseManager {
      */
     _updateCache( datas ) {
 
-        if ( isNull( datas ) ) { throw new TypeError( 'Data cannot be null ! Expect an array of object.' ) }
-        if ( isUndefined( datas ) ) { throw new TypeError( 'Data cannot be undefined ! Expect an array of object.' ) }
+        if ( validators.isNull( datas ) ) { throw new TypeError( 'Data cannot be null ! Expect an array of object.' ) }
+        if ( validators.isUndefined( datas ) ) { throw new TypeError( 'Data cannot be undefined ! Expect an array of object.' ) }
 
         let _datas = {};
-        if ( isArray( datas ) ) {
+        if ( validators.isArray( datas ) ) {
 
             for ( let key in datas ) {
                 _datas[ datas[ key ]._id ] = datas[ key ];
@@ -3894,9 +3896,9 @@ class TDataBaseManager {
 
             const cachedResult = this._cache.get( id );
 
-            if ( isNull( cachedResult ) ) {
+            if ( validators.isNull( cachedResult ) ) {
                 this._cache.add( id, data, true );
-            } else if ( isUndefined( cachedResult ) ) {
+            } else if ( validators.isUndefined( cachedResult ) ) {
                 this.logger.warn( 'Cache was not pre-allocated with null value.' );
                 this._cache.add( id, data );
             } else {
@@ -3925,7 +3927,7 @@ class TDataBaseManager {
                 const id           = demand.underRequest[ dataIndex ];
                 const cachedResult = this._cache.get( id );
 
-                if ( isNotDefined( cachedResult ) ) { continue }
+                if ( validators.isNotDefined( cachedResult ) ) { continue }
 
                 // Assign the cached value
                 demand.results[ id ] = cachedResult;
@@ -4515,14 +4517,14 @@ class TDataBaseManager {
  * @type {number}
  * @private
  */
-TDataBaseManager._requestId = 0;
+DatabaseManager._requestId = 0;
 
 /**
  *
  * @type {Object}
  * @private
  */
-TDataBaseManager._requests = {
+DatabaseManager._requests = {
     /**
      * The global waiting queue to process
      */
@@ -4560,7 +4562,7 @@ TDataBaseManager._requests = {
  * @deprecated
  * @type {ReadonlyArray<unknown>}
  */
-const TIdFactoryType = /*#__PURE__*/toEnum( {
+const IdFactoryType = /*#__PURE__*/utils.toEnum( {
     Number: 0,
     String: 1,
     Uuid:   2
@@ -4569,9 +4571,9 @@ const TIdFactoryType = /*#__PURE__*/toEnum( {
 /**
  * @deprecated
  */
-class TIdFactory {
+class IdFactory {
 
-    constructor( type = TIdFactoryType.Number, base = null ) {
+    constructor( type = IdFactoryType.Number, base = null ) {
 
         this.type = type;
         this.base = base;
@@ -4586,9 +4588,9 @@ class TIdFactory {
 
     set type( value ) {
 
-        if ( isNull( value ) ) { throw new Error( `Type cannot be null ! Expect an value from TIdFactoryType enum: ${ TIdFactoryType.types() }` ) }
-        if ( isUndefined( value ) ) { throw new Error( `Type cannot be undefined ! Expect an value from TIdFactoryType enum: ${ TIdFactoryType.types() }` ) }
-        if ( !TIdFactoryType.includes( value ) ) { throw new Error( `Invalide type ! Expect an value from TIdFactoryType enum: ${ TIdFactoryType.types() }` ) }
+        if ( validators.isNull( value ) ) { throw new Error( `Type cannot be null ! Expect an value from IdFactoryType enum: ${ IdFactoryType.types() }` ) }
+        if ( validators.isUndefined( value ) ) { throw new Error( `Type cannot be undefined ! Expect an value from IdFactoryType enum: ${ IdFactoryType.types() }` ) }
+        if ( !IdFactoryType.includes( value ) ) { throw new Error( `Invalide type ! Expect an value from IdFactoryType enum: ${ IdFactoryType.types() }` ) }
 
         this._type = value;
     }
@@ -4599,11 +4601,11 @@ class TIdFactory {
 
     set base( value ) {
 
-        if ( isUndefined( value ) ) { throw new Error( 'Base cannot be undefined ! Expect an instance of Object3D.' ) }
+        if ( validators.isUndefined( value ) ) { throw new Error( 'Base cannot be undefined ! Expect an instance of Object3D.' ) }
 
-        if ( ( this._type === TIdFactoryType.Number ) && isNotNumber( value ) ) { throw new Error( 'Invalide Base ! It does not match the type.' ) }
-        if ( ( this._type === TIdFactoryType.String ) && isNotString( value ) ) { throw new Error( 'Invalide Base ! It does not match the type.' ) }
-        //        if( (this._type === TIdFactoryType.Uuid) && isNotUuid( value ) ) { throw new Error( 'Invalide Base ! It does not match the type.' ) }
+        if ( ( this._type === IdFactoryType.Number ) && validators.isNotNumber( value ) ) { throw new Error( 'Invalide Base ! It does not match the type.' ) }
+        if ( ( this._type === IdFactoryType.String ) && validators.isNotString( value ) ) { throw new Error( 'Invalide Base ! It does not match the type.' ) }
+        //        if( (this._type === IdFactoryType.Uuid) && isNotUuid( value ) ) { throw new Error( 'Invalide Base ! It does not match the type.' ) }
 
         this._base = value;
     }
@@ -4735,8 +4737,8 @@ class WebAPIMessage {
     }
 
     set type( value ) {
-        if ( isNotString( value ) ) { throw new ReferenceError( 'WebAPIMessage type cannot be null or undefined !' )}
-        if ( isEmptyString( value ) ) { throw new TypeError( 'WebAPIMessage type cannot be an empty string !' )}
+        if ( validators.isNotString( value ) ) { throw new ReferenceError( 'WebAPIMessage type cannot be null or undefined !' )}
+        if ( validators.isEmptyString( value ) ) { throw new TypeError( 'WebAPIMessage type cannot be an empty string !' )}
 
         this._type = value;
     }
@@ -4829,9 +4831,9 @@ class WebAPIMessageError extends WebAPIMessage {
         return this._error
     }
     set error( value ) {
-        if ( isNotDefined( value ) ) { throw new ReferenceError( `Expect a string, or Error like. But got value of '${ typeof value }' type: ${ JSON.stringify( value, null, 4 ) }` ) }
+        if ( validators.isNotDefined( value ) ) { throw new ReferenceError( `Expect a string, or Error like. But got value of '${ typeof value }' type: ${ JSON.stringify( value, null, 4 ) }` ) }
 
-        if ( isString( value ) ) {
+        if ( validators.isString( value ) ) {
 
             this._error = {
                 name:    'UnknownError',
@@ -4855,7 +4857,7 @@ class WebAPIMessageError extends WebAPIMessage {
     }
     // Utils
     static isError( value ) {
-        return value instanceof Error || isObject( value ) && ( isDefined( value.name ) || isDefined( value.message ) || isDefined( value.stack ) )
+        return value instanceof Error || validators.isObject( value ) && ( validators.isDefined( value.name ) || validators.isDefined( value.message ) || validators.isDefined( value.stack ) )
     }
     // Serialization
     /**
@@ -4969,8 +4971,8 @@ class WebAPIMessageReady extends WebAPIMessage {
     }
 
     set isBind( value ) {
-        if ( isNotDefined( value ) ) { throw new ReferenceError( 'WebAPIMessageReady isBind cannot be null or undefined ! Expect a boolean value.' )}
-        if ( isNotBoolean( value ) ) { throw new TypeError( 'WebAPIMessageReady isBind expect a boolean value.' )}
+        if ( validators.isNotDefined( value ) ) { throw new ReferenceError( 'WebAPIMessageReady isBind cannot be null or undefined ! Expect a boolean value.' )}
+        if ( validators.isNotBoolean( value ) ) { throw new TypeError( 'WebAPIMessageReady isBind expect a boolean value.' )}
 
         this._isBind = value;
     }
@@ -5033,9 +5035,9 @@ class WebAPIMessageRequest extends WebAPIMessage {
      * @param value {String}
      */
     set method( value ) {
-        if ( isNotDefined( value ) ) { throw new ReferenceError( 'Expect a string that represent a api method name, but got undefined or null value.' ) }
-        if ( isNotString( value ) ) { throw new TypeError( `Expect a string that represent a api method name, but got value of '${ typeof value }' type: ${ JSON.stringify( value, null, 4 ) }` ) }
-        if ( isEmptyString( value ) || isBlankString( value ) ) { throw new TypeError( 'Expect a string that represent a api method name, but got empty or blank string.' ) }
+        if ( validators.isNotDefined( value ) ) { throw new ReferenceError( 'Expect a string that represent a api method name, but got undefined or null value.' ) }
+        if ( validators.isNotString( value ) ) { throw new TypeError( `Expect a string that represent a api method name, but got value of '${ typeof value }' type: ${ JSON.stringify( value, null, 4 ) }` ) }
+        if ( validators.isEmptyString( value ) || validators.isBlankString( value ) ) { throw new TypeError( 'Expect a string that represent a api method name, but got empty or blank string.' ) }
 
         this._method = value;
     }
@@ -5053,7 +5055,7 @@ class WebAPIMessageRequest extends WebAPIMessage {
      * @param value {Array<*>}
      */
     set parameters( value ) {
-        if ( isNotArray( value ) ) { throw new TypeError( `Expect an array of parameters, but got value of '${ typeof value }' type: ${ JSON.stringify( value, null, 4 ) }` ) }
+        if ( validators.isNotArray( value ) ) { throw new TypeError( `Expect an array of parameters, but got value of '${ typeof value }' type: ${ JSON.stringify( value, null, 4 ) }` ) }
 
         this._parameters = value;
     }
@@ -5114,8 +5116,8 @@ class WebAPIMessageResponse extends WebAPIMessage {
     }
 
     set request( value ) {
-        if ( isNull( value ) ) { return }
-        if ( isUndefined( value ) ) { return }
+        if ( validators.isNull( value ) ) { return }
+        if ( validators.isUndefined( value ) ) { return }
 
         this._request = value;
     }
@@ -5171,7 +5173,7 @@ class WebAPIOrigin {
             },
             ...parameters,
             ...{
-                id: isDefined( parameters.id ) ? parameters.id : v4()
+                id: validators.isDefined( parameters.id ) ? parameters.id : v4()
             }
         };
 
@@ -5196,9 +5198,9 @@ class WebAPIOrigin {
         return this._uri
     }
     set uri( value ) {
-        if ( isNotDefined( value ) ) { throw new ReferenceError( 'WebAPIOrigin uri cannot be null or undefined !' )}
-        if ( isNotString( value ) ) { throw new TypeError( `WebAPIOrigin uri expect to be a string. Got '${ typeof value }' !` )}
-        if ( isEmptyString( value ) ) { throw new RangeError( 'WebAPIOrigin uri cannot be an empty string !' )}
+        if ( validators.isNotDefined( value ) ) { throw new ReferenceError( 'WebAPIOrigin uri cannot be null or undefined !' )}
+        if ( validators.isNotString( value ) ) { throw new TypeError( `WebAPIOrigin uri expect to be a string. Got '${ typeof value }' !` )}
+        if ( validators.isEmptyString( value ) ) { throw new RangeError( 'WebAPIOrigin uri cannot be an empty string !' )}
 
         this._uri = value;
     }
@@ -5206,9 +5208,9 @@ class WebAPIOrigin {
         return this._allowedMethods
     }
     set allowedMethods( value ) {
-        if ( isNotDefined( value ) ) { throw new ReferenceError( 'WebAPIOrigin methods cannot be null or undefined ! Expect an array of method name.' )}
-        if ( isNotArray( value ) ) { throw new TypeError( `WebAPIOrigin methods expect to be an array of method name (string).Got '${ typeof value }' !` )}
-        if ( isEmptyArray( value ) ) { throw new RangeError( 'WebAPIOrigin methods cannot be an empty array ! Expect an array of method name.' )}
+        if ( validators.isNotDefined( value ) ) { throw new ReferenceError( 'WebAPIOrigin methods cannot be null or undefined ! Expect an array of method name.' )}
+        if ( validators.isNotArray( value ) ) { throw new TypeError( `WebAPIOrigin methods expect to be an array of method name (string).Got '${ typeof value }' !` )}
+        if ( validators.isEmptyArray( value ) ) { throw new RangeError( 'WebAPIOrigin methods cannot be an empty array ! Expect an array of method name.' )}
 
         this._allowedMethods = value;
     }
@@ -5225,8 +5227,8 @@ class WebAPIOrigin {
         return this._isReady
     }
     set isReady( value ) {
-        if ( isNotDefined( value ) ) { throw new ReferenceError( 'WebAPIOrigin isReady cannot be null or undefined !' )}
-        if ( isNotBoolean( value ) ) { throw new TypeError( `WebAPIOrigin isReady expect a Boolean. Got '${ typeof value }' !` )}
+        if ( validators.isNotDefined( value ) ) { throw new ReferenceError( 'WebAPIOrigin isReady cannot be null or undefined !' )}
+        if ( validators.isNotBoolean( value ) ) { throw new TypeError( `WebAPIOrigin isReady expect a Boolean. Got '${ typeof value }' !` )}
 
         this._isReady = value;
     }
@@ -5234,8 +5236,8 @@ class WebAPIOrigin {
         return this._isReachable
     }
     set isReachable( value ) {
-        if ( isNotDefined( value ) ) { throw new ReferenceError( 'WebAPIOrigin isReachable cannot be null or undefined !' )}
-        if ( isNotBoolean( value ) ) { throw new TypeError( `WebAPIOrigin isReachable expect a Boolean. Got '${ typeof value }' !` )}
+        if ( validators.isNotDefined( value ) ) { throw new ReferenceError( 'WebAPIOrigin isReachable cannot be null or undefined !' )}
+        if ( validators.isNotBoolean( value ) ) { throw new TypeError( `WebAPIOrigin isReachable expect a Boolean. Got '${ typeof value }' !` )}
 
         this._isReachable = value;
     }
@@ -5312,7 +5314,7 @@ class WebAPI {
 
         const _parameters = {
             ...{
-                logger:               DefaultLogger,
+                logger:               core.DefaultLogger,
                 allowedOrigins:       [],
                 requestTimeout:       2000,
                 methods:              this,
@@ -5353,8 +5355,8 @@ class WebAPI {
      * @param value {TLogger}
      */
     set logger( value ) {
-        if ( isNull( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The logger cannot be null, expect a TLogger.` )}
-        if ( isUndefined( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The logger cannot be undefined, expect a TLogger.` )}
+        if ( validators.isNull( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The logger cannot be null, expect a TLogger.` )}
+        if ( validators.isUndefined( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The logger cannot be undefined, expect a TLogger.` )}
         if ( !value.isLogger ) { throw new ReferenceError( `[${ this._localOriginUri }]: The logger cannot be undefined, expect a TLogger.` )}
 
         this._logger = value;
@@ -5373,7 +5375,7 @@ class WebAPI {
     set allowedOrigins( value ) {
 
         this._allowedOrigins  = [];
-        const _allowedOrigins = toArray( value );
+        const _allowedOrigins = utils.toArray( value );
 
         // Special case for any origin
         // Todo: should log error in production and cancel '*'
@@ -5409,10 +5411,10 @@ class WebAPI {
      * @param value {Number}
      */
     set requestTimeout( value ) {
-        if ( isNull( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The request timeout cannot be null, expect to be 0 or a positive number.` )}
-        if ( isUndefined( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The request timeout cannot be undefined, expect to be 0 or a positive number.` )}
-        if ( isNotNumber( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The request timeout expect to be 0 or a positive number.` )}
-        if ( isNumberNegative( value ) && !isZero( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The request timeout expect to be 0 or a positive number.` )}
+        if ( validators.isNull( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The request timeout cannot be null, expect to be 0 or a positive number.` )}
+        if ( validators.isUndefined( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The request timeout cannot be undefined, expect to be 0 or a positive number.` )}
+        if ( validators.isNotNumber( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The request timeout expect to be 0 or a positive number.` )}
+        if ( validators.isNumberNegative( value ) && !validators.isZero( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The request timeout expect to be 0 or a positive number.` )}
 
         this._requestTimeout = value;
     }
@@ -5428,8 +5430,8 @@ class WebAPI {
      * @param value Array<Function>
      */
     set methods( value ) {
-        if ( isNull( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The methods cannot be null, expect any keyed collection of function.` )}
-        if ( isUndefined( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The methods cannot be undefined, expect any keyed collection of function.` )}
+        if ( validators.isNull( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The methods cannot be null, expect any keyed collection of function.` )}
+        if ( validators.isUndefined( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The methods cannot be undefined, expect any keyed collection of function.` )}
         // Todo: isNotObject && isNotMap && isNotSet && isNotApi
 
         this._methods = value;
@@ -5472,14 +5474,14 @@ class WebAPI {
     }
 
     addEventListener( eventName, listener ) {
-        if ( isNotDefined( this._eventListeners[ eventName ] ) ) {
+        if ( validators.isNotDefined( this._eventListeners[ eventName ] ) ) {
             this._eventListeners[ eventName ] = [];
         }
 
         this._eventListeners[ eventName ].push( listener );
     }
     removeListener( eventName, listener ) {
-        if ( isNotDefined( this._eventListeners[ eventName ] ) ) {
+        if ( validators.isNotDefined( this._eventListeners[ eventName ] ) ) {
             return
         }
 
@@ -5569,7 +5571,7 @@ class WebAPI {
      * @private
      */
     _methodNotExist( methodName ) {
-        return isNotDefined( this.methods[ methodName ] )
+        return validators.isNotDefined( this.methods[ methodName ] )
     }
 
     // Utils
@@ -5603,7 +5605,7 @@ class WebAPI {
 
             const frames = document.getElementsByTagName( 'iframe' );
             const frame  = Array.from( frames ).find( iframe => iframe.src.includes( originURI ) );
-            if ( isNotDefined( frame ) ) {
+            if ( validators.isNotDefined( frame ) ) {
                 this.logger.warn( `[${ this._localOriginUri }]: Unable to find iframe element for [${ originURI }] URI !` );
                 originWindow = null;
             } else {
@@ -5642,7 +5644,7 @@ class WebAPI {
         const broadcast = () => {
 
             const unreadyOrigins = this.allowedOrigins.filter( origin => !origin.isReady && origin.isReachable );
-            if ( isEmptyArray( unreadyOrigins ) ) {
+            if ( validators.isEmptyArray( unreadyOrigins ) ) {
                 return
             }
 
@@ -5678,7 +5680,7 @@ class WebAPI {
         if ( this._isSameOrigin( event.origin ) ) {
             this.logger.warn( `[${ this._localOriginUri }]: A local origin try to access the web api... 
                 or... Am i talking to myself  ?
-                Said i (${ isString( event.data ) ? event.data : JSON.stringify( event.data ) }) ?
+                Said i (${ validators.isString( event.data ) ? event.data : JSON.stringify( event.data ) }) ?
                 Hummm... Ehhooo ! Who's there ?
             ` );
             return
@@ -5686,7 +5688,7 @@ class WebAPI {
 
         // In case we are not in embbeded iframe or the origin is not an iframe set the origin window as the source event
         let origin = this._getAllowedOriginBy( 'uri', event.origin );
-        if ( isNotDefined( origin ) ) {
+        if ( validators.isNotDefined( origin ) ) {
 
             // If we are here, we are called by an unknown origin but we are allowed for all. So create a new one
             origin = new WebAPIOrigin( {
@@ -5695,15 +5697,15 @@ class WebAPI {
             } );
             this.allowedOrigins.push( origin );
 
-        } else if ( isNull( origin.window ) ) {
+        } else if ( validators.isNull( origin.window ) ) {
 
             origin.window = event.source;
 
         }
 
         const eventData = event.data;
-        const message   = isObject( eventData ) ? eventData : JSON.parse( eventData );
-        if ( isNotDefined( message ) ) {
+        const message   = validators.isObject( eventData ) ? eventData : JSON.parse( eventData );
+        if ( validators.isNotDefined( message ) ) {
             this.logger.error( `[${ this._localOriginUri }]: Recieve null or undefined message from [${ origin.uri }] ! Expect a json object.` );
             return
         }
@@ -5829,7 +5831,7 @@ class WebAPI {
         clearTimeout( request.timeoutId );
 
         const result = response.result;
-        if ( isDefined( result ) ) {
+        if ( validators.isDefined( result ) ) {
 
             if ( result.type === '_error' ) {
                 request.reject( result.error );
@@ -5982,11 +5984,11 @@ class WebAPI {
      */
     postMessageTo( originId, message, force = false ) {
 
-        if ( isNotDefined( originId ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: Unable to post message to null or undefined origin id !` ) }
-        if ( isNotDefined( message ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: Unable to post null or undefined message !` ) }
+        if ( validators.isNotDefined( originId ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: Unable to post message to null or undefined origin id !` ) }
+        if ( validators.isNotDefined( message ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: Unable to post null or undefined message !` ) }
 
         const origin = this._getAllowedOriginBy( 'id', originId );
-        if ( isNotDefined( origin ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: Unable to retrieved origin with id: ${ originId }` ) }
+        if ( validators.isNotDefined( origin ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: Unable to retrieved origin with id: ${ originId }` ) }
 
         try {
 
@@ -6321,9 +6323,9 @@ class AbstractWorker {
      */
     postData( type, arrayBuffer ) {
 
-        if ( isArray( arrayBuffer ) ) {
+        if ( validators.isArray( arrayBuffer ) ) {
             postMessage( new WorkerMessageData( type, arrayBuffer ).toJSON(), [ ...arrayBuffer ] );
-        } else if ( isArrayBuffer( arrayBuffer ) ) {
+        } else if ( validators.isArrayBuffer( arrayBuffer ) ) {
             postMessage( new WorkerMessageData( type, arrayBuffer ).toJSON(), [ arrayBuffer ] );
         } else {
             throw new TypeError( `AbstractWorker.postData: Unable to post data of type [${ type }].` )
@@ -6338,19 +6340,19 @@ class AbstractWorker {
      */
     onMessage( message ) {
 
-        if ( isNotDefined( message ) ) {
+        if ( validators.isNotDefined( message ) ) {
             this.postError( new Error( 'Message event cannot be null or undefined !' ) );
             return true
         }
 
         const data = message.data;
-        if ( isNotDefined( data ) ) {
+        if ( validators.isNotDefined( data ) ) {
             this.postError( new Error( 'Message data cannot be null or undefined !' ) );
             return true
         }
 
         const dataType = data.type;
-        if ( isNotDefined( dataType ) ) {
+        if ( validators.isNotDefined( dataType ) ) {
             this.postError( new Error( 'Message data type cannot be null or undefined !' ) );
             return true
         }
@@ -6358,23 +6360,23 @@ class AbstractWorker {
         if ( data.type === 'methodCall' ) {
 
             const methodName = data.method;
-            if ( isNotDefined( methodName ) ) {
+            if ( validators.isNotDefined( methodName ) ) {
                 this.postError( new Error( 'Message of type "methodCall" cannot have null, undefined or empty name !' ) );
                 return true
             }
 
-            if ( isNotString( methodName ) ) {
+            if ( validators.isNotString( methodName ) ) {
                 this.postError( new Error( 'Message of type "methodCall" expect name to be a string !' ) );
                 return true
             }
 
-            if ( isEmptyString( methodName ) ) {
+            if ( validators.isEmptyString( methodName ) ) {
                 this.postError( new Error( 'Message of type "methodCall" expect name to be a non empty string !' ) );
                 return true
             }
 
             const methodParameters = data.parameters || [];
-            if ( isNotArray( methodParameters ) ) {
+            if ( validators.isNotArray( methodParameters ) ) {
                 this.postError( new Error( 'Message of type "methodCall" expect parameters to be an array !' ) );
                 return true
             }
@@ -6433,9 +6435,9 @@ class WorkerMessageMethodCall extends WorkerMessage {
     }
 
     set method( value ) {
-        if ( isNull( value ) ) { return }
-        if ( isUndefined( value ) ) { return }
-        if ( isNotString( value ) ) { return }
+        if ( validators.isNull( value ) ) { return }
+        if ( validators.isUndefined( value ) ) { return }
+        if ( validators.isNotString( value ) ) { return }
 
         this._method = value;
     }
@@ -6445,7 +6447,7 @@ class WorkerMessageMethodCall extends WorkerMessage {
     }
 
     set parameters( value ) {
-        if ( isNotArray( value ) ) { return }
+        if ( validators.isNotArray( value ) ) { return }
 
         this._parameters = value;
     }
@@ -6464,5 +6466,52 @@ class WorkerMessageMethodCall extends WorkerMessage {
 
 }
 
-export { AbstractWorker, ArrayBinaryConverter, BinaryType, Byte, DateBinaryConverter, binarySerializerInstance as DefaultBinarySerializer, Endianness, FileFormat, HttpStatusCode, HttpVerb, Keys, MimeType, Mouse, NullBinaryConverter, NumberBinaryConverter, ObjectBinaryConverter, RegExBinaryConverter, ResponseType, StringBinaryConverter, TAbstractFactory, TBinaryConverter, TBinaryReader, TBinarySerializer, TBinaryWriter, TCloningFactory, TDataBaseManager, TIdFactory, TIdFactoryType, TInstancingFactory, TKeyboardController, TMouseController, TStore, UndefinedBinaryConverter, WebAPI, WebAPIMessage, WebAPIMessageData, WebAPIMessageError, WebAPIMessageProgress, WebAPIMessageReady, WebAPIMessageRequest, WebAPIMessageResponse, WorkerMessage, WorkerMessageData, WorkerMessageError, WorkerMessageMethodCall, WorkerMessageProgress, isDate, isRegEx };
-//# sourceMappingURL=itee-client.esm.js.map
+exports.AbstractFactory = AbstractFactory;
+exports.AbstractWorker = AbstractWorker;
+exports.ArrayBinaryConverter = ArrayBinaryConverter;
+exports.BinaryConverter = BinaryConverter;
+exports.BinaryReader = BinaryReader;
+exports.BinarySerializer = BinarySerializer;
+exports.BinaryType = BinaryType;
+exports.BinaryWriter = BinaryWriter;
+exports.Byte = Byte;
+exports.CloningFactory = CloningFactory;
+exports.DatabaseManager = DatabaseManager;
+exports.DateBinaryConverter = DateBinaryConverter;
+exports.DefaultBinarySerializer = binarySerializerInstance;
+exports.Endianness = Endianness;
+exports.FileFormat = FileFormat;
+exports.HttpStatusCode = HttpStatusCode;
+exports.HttpVerb = HttpVerb;
+exports.IdFactory = IdFactory;
+exports.IdFactoryType = IdFactoryType;
+exports.InstancingFactory = InstancingFactory;
+exports.KeyboardController = KeyboardController;
+exports.Keys = Keys;
+exports.MimeType = MimeType;
+exports.Mouse = Mouse;
+exports.MouseController = MouseController;
+exports.NullBinaryConverter = NullBinaryConverter;
+exports.NumberBinaryConverter = NumberBinaryConverter;
+exports.ObjectBinaryConverter = ObjectBinaryConverter;
+exports.RegExBinaryConverter = RegExBinaryConverter;
+exports.ResponseType = ResponseType;
+exports.Store = Store;
+exports.StringBinaryConverter = StringBinaryConverter;
+exports.UndefinedBinaryConverter = UndefinedBinaryConverter;
+exports.WebAPI = WebAPI;
+exports.WebAPIMessage = WebAPIMessage;
+exports.WebAPIMessageData = WebAPIMessageData;
+exports.WebAPIMessageError = WebAPIMessageError;
+exports.WebAPIMessageProgress = WebAPIMessageProgress;
+exports.WebAPIMessageReady = WebAPIMessageReady;
+exports.WebAPIMessageRequest = WebAPIMessageRequest;
+exports.WebAPIMessageResponse = WebAPIMessageResponse;
+exports.WorkerMessage = WorkerMessage;
+exports.WorkerMessageData = WorkerMessageData;
+exports.WorkerMessageError = WorkerMessageError;
+exports.WorkerMessageMethodCall = WorkerMessageMethodCall;
+exports.WorkerMessageProgress = WorkerMessageProgress;
+exports.isDate = isDate;
+exports.isRegEx = isRegEx;
+//# sourceMappingURL=client.cjs.map

@@ -1,21 +1,16 @@
 /**
- * ┳      ┏┓┓•         ┏┓ ┏┓ ┏┓      ┏┓      ┓  ┓      
- * ┃╋┏┓┏┓ ┃ ┃┓┏┓┏┓╋  ┓┏┣┫  ┫ ┃┫  ━━  ┗┓╋┏┓┏┓┏┫┏┓┃┏┓┏┓┏┓
- * ┻┗┗ ┗ •┗┛┗┗┗ ┛┗┗  ┗┛┗┛•┗┛•┗┛      ┗┛┗┗┻┛┗┗┻┗┻┗┗┛┛┗┗ 
+ * ┳      ┏┓┓•         ┓┏┓ ┏┓ ┓      ┏┓      ┓  ┓      
+ * ┃╋┏┓┏┓ ┃ ┃┓┏┓┏┓╋  ┓┏┃┃┫ ┃┫ ┃  ━━  ┗┓╋┏┓┏┓┏┫┏┓┃┏┓┏┓┏┓
+ * ┻┗┗ ┗ •┗┛┗┗┗ ┛┗┗  ┗┛┻┗┛•┗┛•┻      ┗┛┗┗┻┛┗┗┻┗┻┗┗┛┛┗┗ 
  *                                                     
  * @desc    The client side of the Itee solution for 3d web, this package is design to work with an Itee server.
- * @author  [Tristan Valcke]{@link https://github.com/Itee}
- * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
+ * @author  [Itee (Tristan Valcke)]{@link https://github.com/Itee}
+ * @license [BSD-3-Clause]{@link https://opensource.org/licenses}
  * 
  */
 this.Itee = this.Itee || {};
-this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
+this.Itee.Client = (function (exports, utils, validators, core) {
 	'use strict';
-
-	if( iteeValidators === undefined ) { throw new Error('Itee.Client need Itee.Validators to be defined first. Please check your scripts loading order.') }
-	if( iteeUtils === undefined ) { throw new Error('Itee.Client need Itee.Utils to be defined first. Please check your scripts loading order.') }
-	if( iteeCore === undefined ) { throw new Error('Itee.Client need Itee.Core to be defined first. Please check your scripts loading order.') }
-
 
 	/**
 	 * A freezed javascript object used like an enum.
@@ -60,7 +55,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	 * @type {FileFormat}
 	 * @description The FileFormat Enum give some commonly used file format in 3d context
 	 */
-	const FileFormat = /*#__PURE__*/iteeUtils.toEnum( {
+	const FileFormat = /*#__PURE__*/utils.toEnum( {
 	    Asc:  { value: 'asc' },
 	    Dae:  { value: 'dae' },
 	    Dbf:  { value: 'dbf' },
@@ -164,7 +159,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	 * @description HttpStatusCode contains all http status code available to check and process correctly server response.
 	 * @see {@link https://en.wikipedia.org/wiki/List_of_HTTP_status_codes} for further information.
 	 */
-	const HttpStatusCode = /*#__PURE__*/iteeUtils.toEnum( {
+	const HttpStatusCode = /*#__PURE__*/utils.toEnum( {
 
 	    // 100
 	    Continue:           { value: 100 },
@@ -269,7 +264,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	 * @description HttpVerb contains the CRUD actions with corresponding http verb to request an itee server.
 	 * @see {@link https://en.wikipedia.org/wiki/Create,_read,_update_and_delete} for further information.
 	 */
-	const HttpVerb = /*#__PURE__*/iteeUtils.toEnum( {
+	const HttpVerb = /*#__PURE__*/utils.toEnum( {
 	    Create: { value: 'PUT' },
 	    Read:   { value: 'POST' },
 	    Update: { value: 'PATCH' },
@@ -287,7 +282,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	 * @type {Keys}
 	 * @description Keys contains common keyboard key values, this allow to write semantic code instead of integer when dealing with key codes.
 	 */
-	const Keys = /*#__PURE__*/iteeUtils.toEnum( {
+	const Keys = /*#__PURE__*/utils.toEnum( {
 	    BACKSPACE:            { value: 8 },
 	    TAB:                  { value: 9 },
 	    ENTER:                { value: 13 },
@@ -397,7 +392,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	 * @type {MimeType}
 	 * @description Todo...
 	 */
-	const MimeType = /*#__PURE__*/iteeUtils.toEnum( {} );
+	const MimeType = /*#__PURE__*/utils.toEnum( {} );
 
 	/**
 	 * @typedef {Enum} Mouse
@@ -410,7 +405,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	 * @type {Mouse}
 	 * @description This Mouse Enum expose 4 common state of mouse button values (Wheel, Left, Middle and Right), this allow to write semantic code instead of integer when dealing with mouse button codes.
 	 */
-	const Mouse = /*#__PURE__*/iteeUtils.toEnum( {
+	const Mouse = /*#__PURE__*/utils.toEnum( {
 	    Wheel:  { value: -1 },
 	    Left:   { value: 0 },
 	    Middle: { value: 1 },
@@ -431,7 +426,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	 * @description ResponseType allow to filter wich type of response is recieved from the server.
 	 * @see {@link https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/responseType} for further information.
 	 */
-	const ResponseType = /*#__PURE__*/iteeUtils.toEnum( {
+	const ResponseType = /*#__PURE__*/utils.toEnum( {
 	    ArrayBuffer: { value: 'arraybuffer' },
 	    Blob:        { value: 'blob' },
 	    Document:    { value: 'document' },
@@ -442,7 +437,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	/**
 	 * @class
-	 * @classdesc TStore is a simple javascript object whose purpose is to store some ket/value data to future usage. It could be enable/disable.
+	 * @classdesc Store is a simple javascript object whose purpose is to store some ket/value data to future usage. It could be enable/disable.
 	 *
 	 * @example {@lang javascript}
 	 * var cache = new TCache()
@@ -452,7 +447,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	 * @author [Tristan Valcke]{@link https://github.com/Itee}
 	 * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
 	 */
-	class TStore {
+	class Store {
 
 	    /**
 	     * @constructor
@@ -493,9 +488,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        const memberName = 'Collection';
 	        const expect     = 'Expect an object.';
 
-	        if ( iteeValidators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-	        if ( iteeValidators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-	        if ( iteeValidators.isNotObject( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+	        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+	        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+	        if ( validators.isNotObject( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
 	        this._collection = value;
 
@@ -514,9 +509,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        const memberName = 'Allow override';
 	        const expect     = 'Expect a boolean.';
 
-	        if ( iteeValidators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-	        if ( iteeValidators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-	        if ( iteeValidators.isNotBoolean( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+	        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+	        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+	        if ( validators.isNotBoolean( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
 	        this._allowOverride = value;
 
@@ -535,9 +530,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        const memberName = 'Keys validators';
 	        const expect     = 'Expect an array of TValidator or an empty array.';
 
-	        if ( iteeValidators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-	        if ( iteeValidators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-	        if ( iteeValidators.isNotArray( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+	        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+	        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+	        if ( validators.isNotArray( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
 	        this._keyValidators = value;
 
@@ -554,9 +549,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        const memberName = 'Values validators';
 	        const expect     = 'Expect an array of TValidator or an empty array.';
 
-	        if ( iteeValidators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-	        if ( iteeValidators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-	        if ( iteeValidators.isNotArray( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+	        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+	        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+	        if ( validators.isNotArray( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
 	        this._valueValidators = value;
 
@@ -585,18 +580,18 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     * @param validators
 	     * @private
 	     */
-	    static _validate( value, validators ) {
+	    static _validate( value, validators$1 ) {
 
-	        for ( let validatorIndex = 0, numberOfValidators = validators.length ; validatorIndex < numberOfValidators ; validatorIndex++ ) {
+	        for ( let validatorIndex = 0, numberOfValidators = validators$1.length ; validatorIndex < numberOfValidators ; validatorIndex++ ) {
 
-	            let validator = validators[ validatorIndex ];
+	            let validator = validators$1[ validatorIndex ];
 
 	            if ( !validator.validator( value ) ) {
 
 	                const error = validator.error;
-	                if ( iteeValidators.isString( error ) ) {
+	                if ( validators.isString( error ) ) {
 	                    throw new TypeError( error )
-	                } else if ( iteeValidators.isFunction( error ) ) {
+	                } else if ( validators.isFunction( error ) ) {
 	                    throw new TypeError( error( value ) )
 	                } else {
 	                    throw new TypeError( `${ value } is invalid.` )
@@ -610,7 +605,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    /**
 	     *
 	     * @param value
-	     * @return {TStore} The current instance (this)
+	     * @return {Store} The current instance (this)
 	     */
 	    setCollection( value ) {
 
@@ -622,7 +617,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    /**
 	     *
 	     * @param value
-	     * @return {TStore} The current instance (this)
+	     * @return {Store} The current instance (this)
 	     */
 	    setAllowOverride( value ) {
 
@@ -634,7 +629,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    /**
 	     *
 	     * @param value
-	     * @return {TStore} The current instance (this)
+	     * @return {Store} The current instance (this)
 	     */
 	    setKeyValidators( value ) {
 
@@ -646,7 +641,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    /**
 	     *
 	     * @param value
-	     * @return {TStore} The current instance (this)
+	     * @return {Store} The current instance (this)
 	     */
 	    setValueValidators( value ) {
 
@@ -663,7 +658,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     * @param {*} key
 	     * @param {*} value
 	     * @param {Boolean} force
-	     * @return {TStore} The current instance (this)
+	     * @return {Store} The current instance (this)
 	     */
 	    add( key, value, force = false ) {
 
@@ -671,8 +666,8 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	            throw new TypeError( `Item with key (${ key }) already exist in collection !` )
 	        }
 
-	        TStore._validate( key, this._keyValidators );
-	        TStore._validate( value, this._valueValidators );
+	        Store._validate( key, this._keyValidators );
+	        Store._validate( value, this._valueValidators );
 
 	        this._collection[ key ] = value;
 
@@ -687,7 +682,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     */
 	    contain( key ) {
 
-	        return iteeValidators.isNotUndefined( this._collection[ key ] )
+	        return validators.isNotUndefined( this._collection[ key ] )
 
 	    }
 
@@ -707,7 +702,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     * Remove to value from the cache. Does nothing if the key does not exist.
 	     *
 	     * @param key
-	     * @return {TStore} The current instance (this)
+	     * @return {Store} The current instance (this)
 	     */
 	    remove( key ) {
 
@@ -719,7 +714,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	    /**
 	     * Clear the cache and reset collection to an empty object.
-	     * @return {TStore} The current instance (this)
+	     * @return {Store} The current instance (this)
 	     */
 	    clear() {
 
@@ -735,12 +730,12 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	 * @class
 	 * @classdesc The abstract class to create factory
 	 * @abstract
-	 * @extends TStore
+	 * @extends Store
 	 *
 	 * @author [Tristan Valcke]{@link https://github.com/Itee}
 	 * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
 	 */
-	class TAbstractFactory extends TStore {
+	class AbstractFactory extends Store {
 
 	    /**
 	     * @constructor
@@ -772,13 +767,13 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	/**
 	 * @class
-	 * @classdesc The TCloningFactory is a kind a factory that performe instanciation by cloning a base instance.
-	 * @extends TAbstractFactory
+	 * @classdesc The CloningFactory is a kind a factory that performe instanciation by cloning a base instance.
+	 * @extends AbstractFactory
 	 *
 	 * @author [Tristan Valcke]{@link https://github.com/Itee}
 	 * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
 	 */
-	class TCloningFactory extends TAbstractFactory {
+	class CloningFactory extends AbstractFactory {
 
 	    /**
 	     * @param parameters
@@ -807,13 +802,13 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	/**
 	 * @class
-	 * @classdesc The TInstancingFactory is a kind a factory that performe instanciation based on registred constructor.
-	 * @extends TAbstractFactory
+	 * @classdesc The InstancingFactory is a kind a factory that performe instanciation based on registred constructor.
+	 * @extends AbstractFactory
 	 *
 	 * @author [Tristan Valcke]{@link https://github.com/Itee}
 	 * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
 	 */
-	class TInstancingFactory extends TAbstractFactory {
+	class InstancingFactory extends AbstractFactory {
 
 	    /**
 	     * The ctor description
@@ -847,14 +842,14 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	/**
 	 * @class
-	 * @classdesc TKeyboardController allow single source of thruth for keyboard state checking (based on Lee Stemkoski work).
-	 * See TKeyboardController.k object data below for names of keys whose state can be polled
+	 * @classdesc KeyboardController allow single source of thruth for keyboard state checking (based on Lee Stemkoski work).
+	 * See KeyboardController.k object data below for names of keys whose state can be polled
 	 *
 	 * @author [Tristan Valcke]{@link https://github.com/Itee}
 	 * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
 	 * @example {@lang javascript}
 	 * // (1) create a global variable:
-	 * var keyboard = new TKeyboardController();
+	 * var keyboard = new KeyboardController();
 	 *
 	 * // (2) during main loop:
 	 * keyboard.update();
@@ -864,7 +859,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	 * keyboard.pressed("A") -- true as long as key is being pressed
 	 * keyboard.up("A")      -- true for one update cycle after key is released
 	 */
-	class TKeyboardController {
+	class KeyboardController {
 
 	    /**
 	     *
@@ -879,8 +874,8 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        //         }
 
 	        // bind keyEvents
-	        document.addEventListener( 'keydown', TKeyboardController.onKeyDown, false );
-	        document.addEventListener( 'keyup', TKeyboardController.onKeyUp, false );
+	        document.addEventListener( 'keydown', KeyboardController.onKeyDown, false );
+	        document.addEventListener( 'keyup', KeyboardController.onKeyUp, false );
 
 	    }
 	    /**
@@ -889,8 +884,8 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     * @return {string}
 	     */
 	    static keyName( keyCode ) {
-	        return ( TKeyboardController.k[ keyCode ] !== null ) ?
-	               TKeyboardController.k[ keyCode ] :
+	        return ( KeyboardController.k[ keyCode ] !== null ) ?
+	               KeyboardController.k[ keyCode ] :
 	               String.fromCharCode( keyCode )
 	    }
 	    /**
@@ -898,9 +893,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     * @param event
 	     */
 	    static onKeyUp( event ) {
-	        var key = TKeyboardController.keyName( event.keyCode );
-	        if ( TKeyboardController.status[ key ] ) {
-	            TKeyboardController.status[ key ].pressed = false;
+	        var key = KeyboardController.keyName( event.keyCode );
+	        if ( KeyboardController.status[ key ] ) {
+	            KeyboardController.status[ key ].pressed = false;
 	        }
 	    }
 	    /**
@@ -908,9 +903,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     * @param event
 	     */
 	    static onKeyDown( event ) {
-	        var key = TKeyboardController.keyName( event.keyCode );
-	        if ( !TKeyboardController.status[ key ] ) {
-	            TKeyboardController.status[ key ] = {
+	        var key = KeyboardController.keyName( event.keyCode );
+	        if ( !KeyboardController.status[ key ] ) {
+	            KeyboardController.status[ key ] = {
 	                down:              false,
 	                pressed:           false,
 	                up:                false,
@@ -922,25 +917,25 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     *
 	     */
 	    update() {
-	        for ( var key in TKeyboardController.status ) {
+	        for ( var key in KeyboardController.status ) {
 	            // insure that every keypress has "down" status exactly once
-	            if ( !TKeyboardController.status[ key ].updatedPreviously ) {
-	                TKeyboardController.status[ key ].down              = true;
-	                TKeyboardController.status[ key ].pressed           = true;
-	                TKeyboardController.status[ key ].updatedPreviously = true;
+	            if ( !KeyboardController.status[ key ].updatedPreviously ) {
+	                KeyboardController.status[ key ].down              = true;
+	                KeyboardController.status[ key ].pressed           = true;
+	                KeyboardController.status[ key ].updatedPreviously = true;
 	            } else { // updated previously
-	                TKeyboardController.status[ key ].down = false;
+	                KeyboardController.status[ key ].down = false;
 	            }
 
 	            // key has been flagged as "up" since last update
-	            if ( TKeyboardController.status[ key ].up ) {
-	                delete TKeyboardController.status[ key ];
+	            if ( KeyboardController.status[ key ].up ) {
+	                delete KeyboardController.status[ key ];
 	                continue // move on to next key
 	            }
 
-	            if ( !TKeyboardController.status[ key ].pressed ) // key released
+	            if ( !KeyboardController.status[ key ].pressed ) // key released
 	            {
-	                TKeyboardController.status[ key ].up = true;
+	                KeyboardController.status[ key ].up = true;
 	            }
 	        }
 	    }
@@ -951,7 +946,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     * @return {*}
 	     */
 	    down( keyName ) {
-	        return ( TKeyboardController.status[ keyName ] && TKeyboardController.status[ keyName ].down )
+	        return ( KeyboardController.status[ keyName ] && KeyboardController.status[ keyName ].down )
 	    }
 
 	    /**
@@ -960,7 +955,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     * @return {*|pressed|boolean}
 	     */
 	    pressed( keyName ) {
-	        return ( TKeyboardController.status[ keyName ] && TKeyboardController.status[ keyName ].pressed )
+	        return ( KeyboardController.status[ keyName ] && KeyboardController.status[ keyName ].pressed )
 	    }
 
 	    /**
@@ -969,7 +964,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     * @return {*}
 	     */
 	    up( keyName ) {
-	        return ( TKeyboardController.status[ keyName ] && TKeyboardController.status[ keyName ].up )
+	        return ( KeyboardController.status[ keyName ] && KeyboardController.status[ keyName ].up )
 	    }
 
 	    /**
@@ -977,10 +972,10 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     */
 	    debug() {
 	        var list = 'Keys active: ';
-	        for ( var arg in TKeyboardController.status ) {
+	        for ( var arg in KeyboardController.status ) {
 	            list += ' ' + arg;
 	        }
-	        iteeCore.DefaultLogger.log( list );
+	        core.DefaultLogger.log( list );
 	    }
 
 	}
@@ -989,24 +984,24 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	 *
 	 * @type {Keys}
 	 */
-	TKeyboardController.k = Keys;
+	KeyboardController.k = Keys;
 
 	/**
 	 *
 	 * @type {{}}
 	 */
-	TKeyboardController.status = {};
+	KeyboardController.status = {};
 
 	/* eslint-env browser */
 
 	/**
 	 * @class
-	 * @classdesc TMouseController allow single source of thruth for mouse state checking
+	 * @classdesc MouseController allow single source of thruth for mouse state checking
 	 * @author [Tristan Valcke]{@link https://github.com/Itee}
 	 * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
 	 * @example
 	 * (1) create a global variable:
-	 *      var keyboard = new TKeyboardController();
+	 *      var keyboard = new KeyboardController();
 	 * (2) during main loop:
 	 *       keyboard.update();
 	 * (3) check state of keys:
@@ -1014,9 +1009,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	 *       keyboard.pressed("A") -- true as long as key is being pressed
 	 *       keyboard.up("A")      -- true for one update cycle after key is released
 	 *
-	 *  See TKeyboardController.k object data below for names of keys whose state can be polled
+	 *  See KeyboardController.k object data below for names of keys whose state can be polled
 	 */
-	class TMouseController {
+	class MouseController {
 
 	    /**
 	     * @constructor
@@ -1027,9 +1022,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	}
 
-	//import { DefaultBinarySerializer } from './TBinarySerializer'
+	//import { DefaultBinarySerializer } from './BinarySerializer'
 
-	class TBinaryConverter {
+	class BinaryConverter {
 
 	    constructor( targetType, serializer = null ) {
 	//    constructor ( targetType, serializer = DefaultBinarySerializer ) {
@@ -1041,7 +1036,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	    /**
 	     *
-	     * @param {TBinaryWriter} writer
+	     * @param {BinaryWriter} writer
 	     * @param instance
 	     * @param options
 	     */
@@ -1049,7 +1044,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	    /**
 	     *
-	     * @param {TBinaryReader} reader
+	     * @param {BinaryReader} reader
 	     * @param options
 	     * @returns {*}
 	     */
@@ -1072,7 +1067,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	 * @type {Endianness}
 	 * @description Endianness enum allow semantic usage.
 	 */
-	const Endianness = /*#__PURE__*/iteeUtils.toEnum( {
+	const Endianness = /*#__PURE__*/utils.toEnum( {
 	    Little: true,
 	    Big:    false
 	} );
@@ -1088,7 +1083,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	 * @type {Byte}
 	 * @description Byte allow semantic meaning of quantity of bytes based on power of two.
 	 */
-	const Byte = /*#__PURE__*/iteeUtils.toEnum( {
+	const Byte = /*#__PURE__*/utils.toEnum( {
 	    One:   1,
 	    Two:   2,
 	    Four:  4,
@@ -1098,12 +1093,12 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	/**
 	 * @class
-	 * @classdesc TBinaryReader is design to perform fast binary read/write
+	 * @classdesc BinaryReader is design to perform fast binary read/write
 	 *
 	 * @author [Tristan Valcke]{@link https://github.com/Itee}
 	 * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
 	 */
-	class TBinaryReader {
+	class BinaryReader {
 
 	    /**
 	     * @constructor
@@ -1154,9 +1149,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        const memberName = 'Buffer';
 	        const expect     = 'Expect an instance of ArrayBuffer.';
 
-	        if ( iteeValidators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-	        if ( iteeValidators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-	        if ( iteeValidators.isNotArrayBuffer( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+	        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+	        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+	        if ( validators.isNotArrayBuffer( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
 	        this._buffer = value;
 	        this._offset = 0;
@@ -1179,9 +1174,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        const memberName = 'Offset';
 	        const expect     = 'Expect a number.';
 
-	        if ( iteeValidators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-	        if ( iteeValidators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-	        if ( iteeValidators.isNotNumber( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+	        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+	        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+	        if ( validators.isNotNumber( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
 	        this._offset = value;
 
@@ -1202,9 +1197,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        const memberName = 'Length';
 	        const expect     = 'Expect a number.';
 
-	        if ( iteeValidators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-	        if ( iteeValidators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-	        if ( iteeValidators.isNotNumber( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+	        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+	        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+	        if ( validators.isNotNumber( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
 	        this._length = value;
 
@@ -1225,9 +1220,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        const memberName = 'Endianness';
 	        const expect     = 'Expect a boolean.';
 
-	        if ( iteeValidators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-	        if ( iteeValidators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-	        if ( iteeValidators.isNotBoolean( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+	        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+	        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+	        if ( validators.isNotBoolean( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
 	        this._endianness = value;
 	    }
@@ -1237,7 +1232,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     * @param buffer
 	     * @param offset
 	     * @param length
-	     * @returns {TBinaryReader}
+	     * @returns {BinaryReader}
 	     */
 	    setBuffer( buffer, offset, length ) {
 
@@ -1252,7 +1247,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    /**
 	     *
 	     * @param value
-	     * @returns {TBinaryReader}
+	     * @returns {BinaryReader}
 	     */
 	    setOffset( value ) {
 
@@ -1264,7 +1259,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    /**
 	     *
 	     * @param value
-	     * @returns {TBinaryReader}
+	     * @returns {BinaryReader}
 	     */
 	    setLength( value ) {
 
@@ -1276,7 +1271,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    /**
 	     *
 	     * @param endianness
-	     * @returns {TBinaryReader}
+	     * @returns {BinaryReader}
 	     */
 	    setEndianness( endianness ) {
 
@@ -2076,9 +2071,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	}
 
-	// import { DefaultBinarySerializer } from '../TBinarySerializer'
+	// import { DefaultBinarySerializer } from '../BinarySerializer'
 
-	class ArrayBinaryConverter extends TBinaryConverter {
+	class ArrayBinaryConverter extends BinaryConverter {
 	    constructor( serializer ) { super( Array, serializer ); }
 
 	    to( writer, instance, options = {} ) {
@@ -2111,7 +2106,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	 * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
 	 */
 
-	class BooleanBinaryConverter extends TBinaryConverter {
+	class BooleanBinaryConverter extends BinaryConverter {
 
 	    constructor( serializer ) { super( Boolean, serializer ); }
 
@@ -2128,9 +2123,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    }
 	}
 
-	// import { DefaultBinarySerializer } from '../TBinarySerializer'
+	// import { DefaultBinarySerializer } from '../BinarySerializer'
 
-	class DateBinaryConverter extends TBinaryConverter {
+	class DateBinaryConverter extends BinaryConverter {
 	    constructor( serializer ) { super( Date, serializer ); }
 
 	    to( writer, instance, options = {} ) {
@@ -2146,7 +2141,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    }
 	}
 
-	class NullBinaryConverter extends TBinaryConverter {
+	class NullBinaryConverter extends BinaryConverter {
 	    constructor( serializer ) { super( null, serializer ); }
 
 	    to( writer, instance, options = {} ) {}
@@ -2156,7 +2151,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    }
 	}
 
-	class NumberBinaryConverter extends TBinaryConverter {
+	class NumberBinaryConverter extends BinaryConverter {
 	    constructor( serializer ) { super( Number, serializer ); }
 
 	    to( writer, instance, options = {} ) {
@@ -2168,9 +2163,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    }
 	}
 
-	// import { DefaultBinarySerializer } from '../TBinarySerializer'
+	// import { DefaultBinarySerializer } from '../BinarySerializer'
 
-	class ObjectBinaryConverter extends TBinaryConverter {
+	class ObjectBinaryConverter extends BinaryConverter {
 	    constructor( subType, serializer ) { super( subType || Object, serializer ); }
 
 	    to( writer, instance, options = {} ) {
@@ -2234,7 +2229,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        //            writer.setUint32( key.length )
 	        //            writer.setString( key )
 	        //
-	        //            TBinarySerializer.serialize( instance[ key ] )
+	        //            BinarySerializer.serialize( instance[ key ] )
 	        //        }
 
 	    }
@@ -2256,9 +2251,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	            //            const descriptor = descriptors[ keyName ]
 	            //
 	            //            if ( descriptor.writable ) {
-	            //                instance[ keyName ] = TBinarySerializer._deserialize()
+	            //                instance[ keyName ] = BinarySerializer._deserialize()
 	            //            } else {
-	            //                var deseri = TBinarySerializer._deserialize()
+	            //                var deseri = BinarySerializer._deserialize()
 	            //            }
 	        }
 	        return instance
@@ -2266,7 +2261,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    }
 	}
 
-	class RegExBinaryConverter extends TBinaryConverter {
+	class RegExBinaryConverter extends BinaryConverter {
 	    constructor( serializer ) { super( RegExp, serializer ); }
 
 	    from( reader, options = {} ) {
@@ -2279,7 +2274,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	 * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
 	 */
 
-	class StringBinaryConverter extends TBinaryConverter {
+	class StringBinaryConverter extends BinaryConverter {
 
 	    constructor( serializer ) { super( String, serializer ); }
 
@@ -2298,7 +2293,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    }
 	}
 
-	class UndefinedBinaryConverter extends TBinaryConverter {
+	class UndefinedBinaryConverter extends BinaryConverter {
 	    constructor( serializer ) { super( null, serializer ); }
 
 	    to( writer, instance, options = {} ) {}
@@ -2313,7 +2308,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	 * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
 	 */
 
-	class TBinaryWriter {
+	class BinaryWriter {
 
 	    constructor( {
 	        buffer = new ArrayBuffer( 1024 ),
@@ -2344,9 +2339,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        const memberName = 'Buffer';
 	        const expect     = 'Expect an instance of ArrayBuffer.';
 
-	        if ( iteeValidators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-	        if ( iteeValidators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-	        if ( iteeValidators.isNotArrayBuffer( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+	        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+	        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+	        if ( validators.isNotArrayBuffer( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
 	        this._buffer = value;
 	        this._offset = 0;
@@ -2367,9 +2362,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        const memberName = 'Offset';
 	        const expect     = 'Expect a number.';
 
-	        if ( iteeValidators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-	        if ( iteeValidators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-	        if ( iteeValidators.isNotNumber( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+	        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+	        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+	        if ( validators.isNotNumber( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
 	        this._offset = value;
 
@@ -2388,9 +2383,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        const memberName = 'Length';
 	        const expect     = 'Expect a number.';
 
-	        if ( iteeValidators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-	        if ( iteeValidators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-	        if ( iteeValidators.isNotNumber( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+	        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+	        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+	        if ( validators.isNotNumber( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
 	        this._length = value;
 
@@ -2409,9 +2404,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        const memberName = 'Endianness';
 	        const expect     = 'Expect a boolean.';
 
-	        if ( iteeValidators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
-	        if ( iteeValidators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
-	        if ( iteeValidators.isNotBoolean( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
+	        if ( validators.isNull( value ) ) { throw new TypeError( `${ memberName } cannot be null ! ${ expect }` ) }
+	        if ( validators.isUndefined( value ) ) { throw new TypeError( `${ memberName } cannot be undefined ! ${ expect }` ) }
+	        if ( validators.isNotBoolean( value ) ) { throw new TypeError( `${ memberName } cannot be an instance of ${ value.constructor.name } ! ${ expect }` ) }
 
 	        this._endianness = value;
 	    }
@@ -2420,7 +2415,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     * @param buffer
 	     * @param offset
 	     * @param length
-	     * @returns {TBinaryReader}
+	     * @returns {BinaryReader}
 	     */
 	    setBuffer( buffer, offset, length ) {
 
@@ -2435,7 +2430,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    /**
 	     *
 	     * @param value
-	     * @returns {TBinaryReader}
+	     * @returns {BinaryReader}
 	     */
 	    setOffset( value ) {
 
@@ -2447,7 +2442,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    /**
 	     *
 	     * @param value
-	     * @returns {TBinaryReader}
+	     * @returns {BinaryReader}
 	     */
 	    setLength( value ) {
 
@@ -2459,7 +2454,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    /**
 	     *
 	     * @param endianess
-	     * @returns {TBinaryReader}
+	     * @returns {BinaryReader}
 	     */
 	    setEndianess( endianess ) {
 
@@ -2756,7 +2751,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	};
 
 	function isDate( value ) {
-	    if ( iteeValidators.isNotDefined( value ) ) {
+	    if ( validators.isNotDefined( value ) ) {
 	        return false
 	    }
 
@@ -2777,19 +2772,19 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	}
 
 	function isRegEx( value ) {
-	    if ( iteeValidators.isNotDefined( value ) ) {
+	    if ( validators.isNotDefined( value ) ) {
 	        return false
 	    }
 
 	    return value instanceof RegExp
 	}
 
-	class TBinarySerializer {
+	class BinarySerializer {
 
 	    constructor() {
 
-	        this.reader = new TBinaryReader();
-	        this.writer = new TBinaryWriter();
+	        this.reader = new BinaryReader();
+	        this.writer = new BinaryWriter();
 
 	        this.converters = new Map( [
 	            [ BinaryType.Null, new NullBinaryConverter( this ) ],
@@ -2855,7 +2850,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	            this.writer.setString( ctorName );
 
 	            if ( !converter.has( ctorName ) ) {
-	                console.info( `Need to create new converter for ${ ctorName } serialization. The serialization of this class could be optimized using it's own dedicated serializer that extend TBinaryConverter and add it to serializer converters.` );
+	                console.info( `Need to create new converter for ${ ctorName } serialization. The serialization of this class could be optimized using it's own dedicated serializer that extend BinaryConverter and add it to serializer converters.` );
 	                converter.set( ctorName, new ObjectBinaryConverter( ctor, this ) );
 	            }
 	            converter = converter.get( ctorName );
@@ -2867,23 +2862,23 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    }
 	    _getBinaryTypeOf( instance ) {
 	        let binaryType;
-	        if ( iteeValidators.isNull( instance ) ) {
+	        if ( validators.isNull( instance ) ) {
 	            binaryType = BinaryType.Null;
-	        } else if ( iteeValidators.isUndefined( instance ) ) {
+	        } else if ( validators.isUndefined( instance ) ) {
 	            binaryType = BinaryType.Undefined;
-	        } else if ( iteeValidators.isBoolean( instance ) ) {
+	        } else if ( validators.isBoolean( instance ) ) {
 	            binaryType = BinaryType.Boolean;
-	        } else if ( iteeValidators.isNumber( instance ) ) {
+	        } else if ( validators.isNumber( instance ) ) {
 	            binaryType = BinaryType.Number;
-	        } else if ( iteeValidators.isString( instance ) ) {
+	        } else if ( validators.isString( instance ) ) {
 	            binaryType = BinaryType.String;
 	        } else if ( isDate( instance ) ) {
 	            binaryType = BinaryType.Date;
 	        } else if ( isRegEx( instance ) ) {
 	            binaryType = BinaryType.RegEx;
-	        } else if ( iteeValidators.isArray( instance ) ) {
+	        } else if ( validators.isArray( instance ) ) {
 	            binaryType = BinaryType.Array;
-	        } else if ( iteeValidators.isObject( instance ) ) { // Todo: care it should be isPlainObject !!!
+	        } else if ( validators.isObject( instance ) ) { // Todo: care it should be isPlainObject !!!
 	            binaryType = BinaryType.Object;
 	        } else { // UserDefined check in registered converters
 	            binaryType = BinaryType.UserDefined;
@@ -2893,7 +2888,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    }
 
 	    deserialize( buffer ) {
-	        if ( iteeValidators.isNotDefined( buffer ) || buffer.length === 0 ) { return }
+	        if ( validators.isNotDefined( buffer ) || buffer.length === 0 ) { return }
 
 	        // Reset writer buffer
 	        this.reader.setBuffer( buffer, 0, buffer.length );
@@ -2922,7 +2917,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	            //            const ctorName = this.reader.getString( ctorNameLength )
 	            //
 	            //            if ( !converter.has( ctorName ) ) {
-	            //                console.info( `Need to create new converter for ${ ctorName } serialization. The serialization of this class could be optimized using it's own dedicated serializer that extend TBinaryConverter and add it to serializer
+	            //                console.info( `Need to create new converter for ${ ctorName } serialization. The serialization of this class could be optimized using it's own dedicated serializer that extend BinaryConverter and add it to serializer
 	            // converters.` ) converter.set( ctorName, new ObjectBinaryConverter( ctor ) ) } converter = converter.get( ctorName )
 	        }
 
@@ -2952,20 +2947,20 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	}
 
-	const binarySerializerInstance = /*#__PURE__*/new TBinarySerializer();
+	const binarySerializerInstance = /*#__PURE__*/new BinarySerializer();
 
 	/**
 	 * @author [Tristan Valcke]{@link https://github.com/Itee}
 	 * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
 	 *
-	 * @class TDataBaseManager
+	 * @class DatabaseManager
 	 * @classdesc The base class of database managers. Give the basic interface about database call.
 	 *
 	 * @requires {@link HttpVerb}
 	 * @requires {@link ResponseType}
 	 * @requires {@link HttpStatusCode}
 	 * @requires {@link TOrchestrator}
-	 * @requires {@link TStore}
+	 * @requires {@link Store}
 	 *
 	 * @example Todo
 	 *
@@ -2995,7 +2990,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	 *
 	 * @type {ReadonlyArray<unknown>}
 	 */
-	const RequestType = /*#__PURE__*/iteeUtils.toEnum( {
+	const RequestType = /*#__PURE__*/utils.toEnum( {
 	    CreateOne:   0,
 	    CreateMany:  1,
 	    ReadOne:     2,
@@ -3015,7 +3010,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	/**
 	 * @class
 	 */
-	class TDataBaseManager {
+	class DatabaseManager {
 
 	    /**
 	     *
@@ -3030,7 +3025,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	                bunchSize:              500,
 	                requestAggregationTime: 200,
 	                requestsConcurrency:    6,
-	                logger:                 iteeCore.DefaultLogger
+	                logger:                 core.DefaultLogger
 	            }, ...parameters
 	        };
 
@@ -3041,7 +3036,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        this.requestsConcurrency    = _parameters.requestsConcurrency;
 	        this.logger                 = _parameters.logger;
 
-	        this._cache                = new TStore();
+	        this._cache                = new Store();
 	        this._waitingQueue         = [];
 	        this._aggregateQueue       = [];
 	        this._requestQueue         = [];
@@ -3056,8 +3051,8 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     * @returns {number}
 	     */
 	    static get requestId() {
-	        TDataBaseManager._requestId++;
-	        return TDataBaseManager._requestId
+	        DatabaseManager._requestId++;
+	        return DatabaseManager._requestId
 	    }
 	    /**
 	     *
@@ -3069,11 +3064,11 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	    set basePath( value ) {
 
-	        if ( iteeValidators.isNull( value ) ) { throw new TypeError( 'Base path cannot be null ! Expect a non empty string.' ) }
-	        if ( iteeValidators.isUndefined( value ) ) { throw new TypeError( 'Base path cannot be undefined ! Expect a non empty string.' ) }
-	        if ( iteeValidators.isNotString( value ) ) { throw new TypeError( `Base path cannot be an instance of ${ value.constructor.name } ! Expect a non empty string.` ) }
-	        if ( iteeValidators.isEmptyString( value ) ) { throw new TypeError( 'Base path cannot be empty ! Expect a non empty string.' ) }
-	        if ( iteeValidators.isBlankString( value ) ) { throw new TypeError( 'Base path cannot contain only whitespace ! Expect a non empty string.' ) }
+	        if ( validators.isNull( value ) ) { throw new TypeError( 'Base path cannot be null ! Expect a non empty string.' ) }
+	        if ( validators.isUndefined( value ) ) { throw new TypeError( 'Base path cannot be undefined ! Expect a non empty string.' ) }
+	        if ( validators.isNotString( value ) ) { throw new TypeError( `Base path cannot be an instance of ${ value.constructor.name } ! Expect a non empty string.` ) }
+	        if ( validators.isEmptyString( value ) ) { throw new TypeError( 'Base path cannot be empty ! Expect a non empty string.' ) }
+	        if ( validators.isBlankString( value ) ) { throw new TypeError( 'Base path cannot contain only whitespace ! Expect a non empty string.' ) }
 
 	        this._basePath = value;
 
@@ -3089,9 +3084,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	    set responseType( value ) {
 
-	        if ( iteeValidators.isNull( value ) ) { throw new Error( 'TDataBaseManager: responseType cannot be null !' ) }
-	        if ( iteeValidators.isNull( value ) ) { throw new TypeError( 'Response type cannot be null ! Expect a non empty string.' ) }
-	        if ( iteeValidators.isUndefined( value ) ) { throw new TypeError( 'Response type cannot be undefined ! Expect a non empty string.' ) }
+	        if ( validators.isNull( value ) ) { throw new Error( 'DatabaseManager: responseType cannot be null !' ) }
+	        if ( validators.isNull( value ) ) { throw new TypeError( 'Response type cannot be null ! Expect a non empty string.' ) }
+	        if ( validators.isUndefined( value ) ) { throw new TypeError( 'Response type cannot be undefined ! Expect a non empty string.' ) }
 	        //        if ( !( value instanceof ResponseType ) ) { throw new TypeError( `Response type cannot be an instance of ${value.constructor.name} ! Expect a value from ResponseType enum.` ) }
 
 	        this._responseType = value;
@@ -3108,10 +3103,10 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	    set bunchSize( value ) {
 
-	        if ( iteeValidators.isNull( value ) ) { throw new TypeError( 'Bunch size cannot be null ! Expect a positive number.' ) }
-	        if ( iteeValidators.isUndefined( value ) ) { throw new TypeError( 'Bunch size cannot be undefined ! Expect a positive number.' ) }
-	        if ( iteeValidators.isNotNumber( value ) ) { throw new TypeError( `Bunch size cannot be an instance of ${ value.constructor.name } ! Expect a positive number.` ) }
-	        if ( !iteeValidators.isNumberPositive( value ) ) { throw new TypeError( `Bunch size cannot be lower or equal to zero ! Expect a positive number.` ) }
+	        if ( validators.isNull( value ) ) { throw new TypeError( 'Bunch size cannot be null ! Expect a positive number.' ) }
+	        if ( validators.isUndefined( value ) ) { throw new TypeError( 'Bunch size cannot be undefined ! Expect a positive number.' ) }
+	        if ( validators.isNotNumber( value ) ) { throw new TypeError( `Bunch size cannot be an instance of ${ value.constructor.name } ! Expect a positive number.` ) }
+	        if ( !validators.isNumberPositive( value ) ) { throw new TypeError( `Bunch size cannot be lower or equal to zero ! Expect a positive number.` ) }
 
 	        this._bunchSize = value;
 
@@ -3127,19 +3122,19 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	    set requestAggregationTime( value ) {
 
-	        if ( iteeValidators.isNull( value ) ) {
+	        if ( validators.isNull( value ) ) {
 	            throw new TypeError( 'Requests aggregation time cannot be null ! Expect a positive number.' )
 	        }
 
-	        if ( iteeValidators.isUndefined( value ) ) {
+	        if ( validators.isUndefined( value ) ) {
 	            throw new TypeError( 'Requests aggregation time cannot be undefined ! Expect a positive number.' )
 	        }
 
-	        if ( iteeValidators.isNotNumber( value ) ) {
+	        if ( validators.isNotNumber( value ) ) {
 	            throw new TypeError( `Requests aggregation time cannot be an instance of ${ value.constructor.name } ! Expect a positive number.` )
 	        }
 
-	        if ( iteeValidators.isNumberNegative( value ) ) {
+	        if ( validators.isNumberNegative( value ) ) {
 	            throw new TypeError( 'Requests aggregation time cannot be lower or equal to zero ! Expect a positive number.' )
 	        }
 
@@ -3157,19 +3152,19 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	    set requestsConcurrency( value ) {
 
-	        if ( iteeValidators.isNull( value ) ) {
+	        if ( validators.isNull( value ) ) {
 	            throw new TypeError( 'Minimum of simultaneous request cannot be null ! Expect a positive number.' )
 	        }
 
-	        if ( iteeValidators.isUndefined( value ) ) {
+	        if ( validators.isUndefined( value ) ) {
 	            throw new TypeError( 'Minimum of simultaneous request cannot be undefined ! Expect a positive number.' )
 	        }
 
-	        if ( iteeValidators.isNotNumber( value ) ) {
+	        if ( validators.isNotNumber( value ) ) {
 	            throw new TypeError( `Minimum of simultaneous request cannot be an instance of ${ value.constructor.name } ! Expect a positive number.` )
 	        }
 
-	        if ( iteeValidators.isZero( value ) || iteeValidators.isNumberNegative( value ) ) {
+	        if ( validators.isZero( value ) || validators.isNumberNegative( value ) ) {
 	            throw new TypeError( 'Minimum of simultaneous request cannot be lower or equal to zero ! Expect a positive number.' )
 	        }
 
@@ -3187,9 +3182,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	    set logger( value ) {
 
-	        if ( iteeValidators.isNull( value ) ) { throw new TypeError( 'Progress manager cannot be null ! Expect an instance of TProgressManager.' ) }
-	        if ( iteeValidators.isUndefined( value ) ) { throw new TypeError( 'Progress manager cannot be undefined ! Expect an instance of TProgressManager.' ) }
-	        if ( !( value instanceof iteeCore.TLogger ) ) { throw new TypeError( `Progress manager cannot be an instance of ${ value.constructor.name } ! Expect an instance of TProgressManager.` ) }
+	        if ( validators.isNull( value ) ) { throw new TypeError( 'Progress manager cannot be null ! Expect an instance of TProgressManager.' ) }
+	        if ( validators.isUndefined( value ) ) { throw new TypeError( 'Progress manager cannot be undefined ! Expect an instance of TProgressManager.' ) }
+	        if ( !( value instanceof core.TLogger ) ) { throw new TypeError( `Progress manager cannot be an instance of ${ value.constructor.name } ! Expect an instance of TProgressManager.` ) }
 
 	        this._logger = value;
 
@@ -3198,7 +3193,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    /**
 	     *
 	     * @param value
-	     * @returns {TDataBaseManager}
+	     * @returns {DatabaseManager}
 	     */
 	    setBasePath( value ) {
 
@@ -3210,7 +3205,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    /**
 	     *
 	     * @param value
-	     * @returns {TDataBaseManager}
+	     * @returns {DatabaseManager}
 	     */
 	    setResponseType( value ) {
 
@@ -3222,7 +3217,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    /**
 	     *
 	     * @param value
-	     * @returns {TDataBaseManager}
+	     * @returns {DatabaseManager}
 	     */
 	    setBunchSize( value ) {
 
@@ -3234,7 +3229,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    /**
 	     *
 	     * @param value
-	     * @returns {TDataBaseManager}
+	     * @returns {DatabaseManager}
 	     */
 	    setRequestAggregationTime( value ) {
 
@@ -3246,7 +3241,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    /**
 	     *
 	     * @param value
-	     * @returns {TDataBaseManager}
+	     * @returns {DatabaseManager}
 	     */
 	    setRequestsConcurrency( value ) {
 
@@ -3258,7 +3253,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    /**
 	     *
 	     * @param value
-	     * @returns {TDataBaseManager}
+	     * @returns {DatabaseManager}
 	     */
 	    setLogger( value ) {
 
@@ -3365,9 +3360,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     */
 	    create( data, onLoadCallback, onProgressCallback, onErrorCallback ) {
 
-	        if ( iteeValidators.isArray( data ) && iteeValidators.isNotEmptyArray( data ) ) {
+	        if ( validators.isArray( data ) && validators.isNotEmptyArray( data ) ) {
 
-	            if ( iteeValidators.isArrayOfSingleElement( data ) ) {
+	            if ( validators.isArrayOfSingleElement( data ) ) {
 
 	                this._createOne( data[ 0 ], onLoadCallback, onProgressCallback, onErrorCallback );
 
@@ -3377,13 +3372,13 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	            }
 
-	        } else if ( iteeValidators.isObject( data ) && iteeValidators.isNotEmptyObject( data ) ) {
+	        } else if ( validators.isObject( data ) && validators.isNotEmptyObject( data ) ) {
 
 	            this._createOne( data, onLoadCallback, onProgressCallback, onErrorCallback );
 
 	        } else {
 
-	            onErrorCallback( 'TDataBaseManager.create: Invalid data type, expect object or array of objects.' );
+	            onErrorCallback( 'DatabaseManager.create: Invalid data type, expect object or array of objects.' );
 
 	        }
 
@@ -3399,13 +3394,13 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     */
 	    read( condition, projection, onLoadCallback, onProgressCallback, onErrorCallback ) {
 
-	        if ( iteeValidators.isString( condition ) && iteeValidators.isNotEmptyString( condition ) && iteeValidators.isNotBlankString( condition ) ) {
+	        if ( validators.isString( condition ) && validators.isNotEmptyString( condition ) && validators.isNotBlankString( condition ) ) {
 
 	            this._readOne( condition, projection, onLoadCallback, onProgressCallback, onErrorCallback );
 
-	        } else if ( iteeValidators.isArray( condition ) && iteeValidators.isNotEmptyArray( condition ) ) {
+	        } else if ( validators.isArray( condition ) && validators.isNotEmptyArray( condition ) ) {
 
-	            if ( iteeValidators.isArrayOfSingleElement( condition ) ) {
+	            if ( validators.isArrayOfSingleElement( condition ) ) {
 
 	                this._readOne( condition[ 0 ], projection, onLoadCallback, onProgressCallback, onErrorCallback );
 
@@ -3415,9 +3410,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	            }
 
-	        } else if ( iteeValidators.isObject( condition ) ) {
+	        } else if ( validators.isObject( condition ) ) {
 
-	            if ( iteeValidators.isEmptyObject( condition ) ) {
+	            if ( validators.isEmptyObject( condition ) ) {
 
 	                this._readAll( projection, onLoadCallback, onProgressCallback, onErrorCallback );
 
@@ -3429,7 +3424,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	        } else {
 
-	            onErrorCallback( 'TDataBaseManager.read: Invalid data type, expect string, object or array of objects.' );
+	            onErrorCallback( 'DatabaseManager.read: Invalid data type, expect string, object or array of objects.' );
 
 	        }
 
@@ -3446,23 +3441,23 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     */
 	    update( condition, update, onLoadCallback, onProgressCallback, onErrorCallback ) {
 
-	        if ( iteeValidators.isNotDefined( update ) ) {
-	            onErrorCallback( 'TDataBaseManager.update: Update data cannot be null or undefined !' );
+	        if ( validators.isNotDefined( update ) ) {
+	            onErrorCallback( 'DatabaseManager.update: Update data cannot be null or undefined !' );
 	            return
 	        }
 
-	        if ( iteeValidators.isNotObject( update ) ) {
-	            onErrorCallback( 'TDataBaseManager.update: Invalid update data type. Expect an object.' );
+	        if ( validators.isNotObject( update ) ) {
+	            onErrorCallback( 'DatabaseManager.update: Invalid update data type. Expect an object.' );
 	            return
 	        }
 
-	        if ( iteeValidators.isString( condition ) && iteeValidators.isNotEmptyString( condition ) && iteeValidators.isNotBlankString( condition ) ) {
+	        if ( validators.isString( condition ) && validators.isNotEmptyString( condition ) && validators.isNotBlankString( condition ) ) {
 
 	            this._updateOne( condition, update, onLoadCallback, onProgressCallback, onErrorCallback );
 
-	        } else if ( iteeValidators.isArray( condition ) && iteeValidators.isNotEmptyArray( condition ) ) {
+	        } else if ( validators.isArray( condition ) && validators.isNotEmptyArray( condition ) ) {
 
-	            if ( iteeValidators.isArrayOfSingleElement( condition ) ) {
+	            if ( validators.isArrayOfSingleElement( condition ) ) {
 
 	                this._updateOne( condition[ 0 ], update, onLoadCallback, onProgressCallback, onErrorCallback );
 
@@ -3472,9 +3467,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	            }
 
-	        } else if ( iteeValidators.isObject( condition ) ) {
+	        } else if ( validators.isObject( condition ) ) {
 
-	            if ( iteeValidators.isEmptyObject( condition ) ) {
+	            if ( validators.isEmptyObject( condition ) ) {
 
 	                this._updateAll( update, onLoadCallback, onProgressCallback, onErrorCallback );
 
@@ -3486,7 +3481,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	        } else {
 
-	            onErrorCallback( 'TDataBaseManager.update: Invalid data type, expect string, object or array of objects.' );
+	            onErrorCallback( 'DatabaseManager.update: Invalid data type, expect string, object or array of objects.' );
 
 	        }
 
@@ -3502,13 +3497,13 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     */
 	    delete( condition, onLoadCallback, onProgressCallback, onErrorCallback ) {
 
-	        if ( iteeValidators.isString( condition ) && iteeValidators.isNotEmptyString( condition ) && iteeValidators.isNotBlankString( condition ) ) {
+	        if ( validators.isString( condition ) && validators.isNotEmptyString( condition ) && validators.isNotBlankString( condition ) ) {
 
 	            this._deleteOne( condition, onLoadCallback, onProgressCallback, onErrorCallback );
 
-	        } else if ( iteeValidators.isArray( condition ) && iteeValidators.isNotEmptyArray( condition ) ) {
+	        } else if ( validators.isArray( condition ) && validators.isNotEmptyArray( condition ) ) {
 
-	            if ( iteeValidators.isArrayOfSingleElement( condition ) ) {
+	            if ( validators.isArrayOfSingleElement( condition ) ) {
 
 	                this._deleteOne( condition[ 0 ], onLoadCallback, onProgressCallback, onErrorCallback );
 
@@ -3518,9 +3513,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	            }
 
-	        } else if ( iteeValidators.isObject( condition ) ) {
+	        } else if ( validators.isObject( condition ) ) {
 
-	            if ( iteeValidators.isEmptyObject( condition ) ) {
+	            if ( validators.isEmptyObject( condition ) ) {
 
 	                this._deleteAll( onLoadCallback, onProgressCallback, onErrorCallback );
 
@@ -3532,7 +3527,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	        } else {
 
-	            onErrorCallback( 'TDataBaseManager.delete: Invalid data type, expect null, string, object or array of objects.' );
+	            onErrorCallback( 'DatabaseManager.delete: Invalid data type, expect null, string, object or array of objects.' );
 
 	        }
 
@@ -3665,11 +3660,11 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     */
 	    _onProgress( onProgressCallback, progressEvent ) {
 
-	        if ( iteeValidators.isDefined( this.logger ) ) {
+	        if ( validators.isDefined( this.logger ) ) {
 
 	            this.logger.progress( progressEvent, onProgressCallback );
 
-	        } else if ( iteeValidators.isDefined( onProgressCallback ) ) {
+	        } else if ( validators.isDefined( onProgressCallback ) ) {
 
 	            onProgressCallback( progressEvent );
 
@@ -3688,11 +3683,11 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	        this._closeRequest( request );
 
-	        if ( iteeValidators.isDefined( this.logger ) ) {
+	        if ( validators.isDefined( this.logger ) ) {
 
 	            this.logger.error( errorEvent, onErrorCallback );
 
-	        } else if ( iteeValidators.isDefined( onErrorCallback ) ) {
+	        } else if ( validators.isDefined( onErrorCallback ) ) {
 
 	            onErrorCallback( errorEvent );
 
@@ -3751,7 +3746,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    }
 
 	    //// Data parsing
-	    // Expect that methods were reimplemented when TDataBaseManager is inherited
+	    // Expect that methods were reimplemented when DatabaseManager is inherited
 
 	    /**
 	     * Dispatch response to the correct handler in function of response type
@@ -3854,9 +3849,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	            const id          = ids[ idIndex ];
 	            const cachedValue = this._cache.get( id );
 
-	            if ( iteeValidators.isDefined( cachedValue ) ) {
+	            if ( validators.isDefined( cachedValue ) ) {
 	                results[ id ] = cachedValue;
-	            } else if ( iteeValidators.isNull( cachedValue ) ) { // In request
+	            } else if ( validators.isNull( cachedValue ) ) { // In request
 	                underRequest.push( id );
 	            } else {
 	                toRequest.push( id );
@@ -3879,11 +3874,11 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     */
 	    _updateCache( datas ) {
 
-	        if ( iteeValidators.isNull( datas ) ) { throw new TypeError( 'Data cannot be null ! Expect an array of object.' ) }
-	        if ( iteeValidators.isUndefined( datas ) ) { throw new TypeError( 'Data cannot be undefined ! Expect an array of object.' ) }
+	        if ( validators.isNull( datas ) ) { throw new TypeError( 'Data cannot be null ! Expect an array of object.' ) }
+	        if ( validators.isUndefined( datas ) ) { throw new TypeError( 'Data cannot be undefined ! Expect an array of object.' ) }
 
 	        let _datas = {};
-	        if ( iteeValidators.isArray( datas ) ) {
+	        if ( validators.isArray( datas ) ) {
 
 	            for ( let key in datas ) {
 	                _datas[ datas[ key ]._id ] = datas[ key ];
@@ -3899,9 +3894,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	            const cachedResult = this._cache.get( id );
 
-	            if ( iteeValidators.isNull( cachedResult ) ) {
+	            if ( validators.isNull( cachedResult ) ) {
 	                this._cache.add( id, data, true );
-	            } else if ( iteeValidators.isUndefined( cachedResult ) ) {
+	            } else if ( validators.isUndefined( cachedResult ) ) {
 	                this.logger.warn( 'Cache was not pre-allocated with null value.' );
 	                this._cache.add( id, data );
 	            } else {
@@ -3930,7 +3925,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	                const id           = demand.underRequest[ dataIndex ];
 	                const cachedResult = this._cache.get( id );
 
-	                if ( iteeValidators.isNotDefined( cachedResult ) ) { continue }
+	                if ( validators.isNotDefined( cachedResult ) ) { continue }
 
 	                // Assign the cached value
 	                demand.results[ id ] = cachedResult;
@@ -4520,14 +4515,14 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	 * @type {number}
 	 * @private
 	 */
-	TDataBaseManager._requestId = 0;
+	DatabaseManager._requestId = 0;
 
 	/**
 	 *
 	 * @type {Object}
 	 * @private
 	 */
-	TDataBaseManager._requests = {
+	DatabaseManager._requests = {
 	    /**
 	     * The global waiting queue to process
 	     */
@@ -4565,7 +4560,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	 * @deprecated
 	 * @type {ReadonlyArray<unknown>}
 	 */
-	const TIdFactoryType = /*#__PURE__*/iteeUtils.toEnum( {
+	const IdFactoryType = /*#__PURE__*/utils.toEnum( {
 	    Number: 0,
 	    String: 1,
 	    Uuid:   2
@@ -4574,9 +4569,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	/**
 	 * @deprecated
 	 */
-	class TIdFactory {
+	class IdFactory {
 
-	    constructor( type = TIdFactoryType.Number, base = null ) {
+	    constructor( type = IdFactoryType.Number, base = null ) {
 
 	        this.type = type;
 	        this.base = base;
@@ -4591,9 +4586,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	    set type( value ) {
 
-	        if ( iteeValidators.isNull( value ) ) { throw new Error( `Type cannot be null ! Expect an value from TIdFactoryType enum: ${ TIdFactoryType.types() }` ) }
-	        if ( iteeValidators.isUndefined( value ) ) { throw new Error( `Type cannot be undefined ! Expect an value from TIdFactoryType enum: ${ TIdFactoryType.types() }` ) }
-	        if ( !TIdFactoryType.includes( value ) ) { throw new Error( `Invalide type ! Expect an value from TIdFactoryType enum: ${ TIdFactoryType.types() }` ) }
+	        if ( validators.isNull( value ) ) { throw new Error( `Type cannot be null ! Expect an value from IdFactoryType enum: ${ IdFactoryType.types() }` ) }
+	        if ( validators.isUndefined( value ) ) { throw new Error( `Type cannot be undefined ! Expect an value from IdFactoryType enum: ${ IdFactoryType.types() }` ) }
+	        if ( !IdFactoryType.includes( value ) ) { throw new Error( `Invalide type ! Expect an value from IdFactoryType enum: ${ IdFactoryType.types() }` ) }
 
 	        this._type = value;
 	    }
@@ -4604,11 +4599,11 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	    set base( value ) {
 
-	        if ( iteeValidators.isUndefined( value ) ) { throw new Error( 'Base cannot be undefined ! Expect an instance of Object3D.' ) }
+	        if ( validators.isUndefined( value ) ) { throw new Error( 'Base cannot be undefined ! Expect an instance of Object3D.' ) }
 
-	        if ( ( this._type === TIdFactoryType.Number ) && iteeValidators.isNotNumber( value ) ) { throw new Error( 'Invalide Base ! It does not match the type.' ) }
-	        if ( ( this._type === TIdFactoryType.String ) && iteeValidators.isNotString( value ) ) { throw new Error( 'Invalide Base ! It does not match the type.' ) }
-	        //        if( (this._type === TIdFactoryType.Uuid) && isNotUuid( value ) ) { throw new Error( 'Invalide Base ! It does not match the type.' ) }
+	        if ( ( this._type === IdFactoryType.Number ) && validators.isNotNumber( value ) ) { throw new Error( 'Invalide Base ! It does not match the type.' ) }
+	        if ( ( this._type === IdFactoryType.String ) && validators.isNotString( value ) ) { throw new Error( 'Invalide Base ! It does not match the type.' ) }
+	        //        if( (this._type === IdFactoryType.Uuid) && isNotUuid( value ) ) { throw new Error( 'Invalide Base ! It does not match the type.' ) }
 
 	        this._base = value;
 	    }
@@ -4740,8 +4735,8 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    }
 
 	    set type( value ) {
-	        if ( iteeValidators.isNotString( value ) ) { throw new ReferenceError( 'WebAPIMessage type cannot be null or undefined !' )}
-	        if ( iteeValidators.isEmptyString( value ) ) { throw new TypeError( 'WebAPIMessage type cannot be an empty string !' )}
+	        if ( validators.isNotString( value ) ) { throw new ReferenceError( 'WebAPIMessage type cannot be null or undefined !' )}
+	        if ( validators.isEmptyString( value ) ) { throw new TypeError( 'WebAPIMessage type cannot be an empty string !' )}
 
 	        this._type = value;
 	    }
@@ -4834,9 +4829,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        return this._error
 	    }
 	    set error( value ) {
-	        if ( iteeValidators.isNotDefined( value ) ) { throw new ReferenceError( `Expect a string, or Error like. But got value of '${ typeof value }' type: ${ JSON.stringify( value, null, 4 ) }` ) }
+	        if ( validators.isNotDefined( value ) ) { throw new ReferenceError( `Expect a string, or Error like. But got value of '${ typeof value }' type: ${ JSON.stringify( value, null, 4 ) }` ) }
 
-	        if ( iteeValidators.isString( value ) ) {
+	        if ( validators.isString( value ) ) {
 
 	            this._error = {
 	                name:    'UnknownError',
@@ -4860,7 +4855,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    }
 	    // Utils
 	    static isError( value ) {
-	        return value instanceof Error || iteeValidators.isObject( value ) && ( iteeValidators.isDefined( value.name ) || iteeValidators.isDefined( value.message ) || iteeValidators.isDefined( value.stack ) )
+	        return value instanceof Error || validators.isObject( value ) && ( validators.isDefined( value.name ) || validators.isDefined( value.message ) || validators.isDefined( value.stack ) )
 	    }
 	    // Serialization
 	    /**
@@ -4974,8 +4969,8 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    }
 
 	    set isBind( value ) {
-	        if ( iteeValidators.isNotDefined( value ) ) { throw new ReferenceError( 'WebAPIMessageReady isBind cannot be null or undefined ! Expect a boolean value.' )}
-	        if ( iteeValidators.isNotBoolean( value ) ) { throw new TypeError( 'WebAPIMessageReady isBind expect a boolean value.' )}
+	        if ( validators.isNotDefined( value ) ) { throw new ReferenceError( 'WebAPIMessageReady isBind cannot be null or undefined ! Expect a boolean value.' )}
+	        if ( validators.isNotBoolean( value ) ) { throw new TypeError( 'WebAPIMessageReady isBind expect a boolean value.' )}
 
 	        this._isBind = value;
 	    }
@@ -5038,9 +5033,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     * @param value {String}
 	     */
 	    set method( value ) {
-	        if ( iteeValidators.isNotDefined( value ) ) { throw new ReferenceError( 'Expect a string that represent a api method name, but got undefined or null value.' ) }
-	        if ( iteeValidators.isNotString( value ) ) { throw new TypeError( `Expect a string that represent a api method name, but got value of '${ typeof value }' type: ${ JSON.stringify( value, null, 4 ) }` ) }
-	        if ( iteeValidators.isEmptyString( value ) || iteeValidators.isBlankString( value ) ) { throw new TypeError( 'Expect a string that represent a api method name, but got empty or blank string.' ) }
+	        if ( validators.isNotDefined( value ) ) { throw new ReferenceError( 'Expect a string that represent a api method name, but got undefined or null value.' ) }
+	        if ( validators.isNotString( value ) ) { throw new TypeError( `Expect a string that represent a api method name, but got value of '${ typeof value }' type: ${ JSON.stringify( value, null, 4 ) }` ) }
+	        if ( validators.isEmptyString( value ) || validators.isBlankString( value ) ) { throw new TypeError( 'Expect a string that represent a api method name, but got empty or blank string.' ) }
 
 	        this._method = value;
 	    }
@@ -5058,7 +5053,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     * @param value {Array<*>}
 	     */
 	    set parameters( value ) {
-	        if ( iteeValidators.isNotArray( value ) ) { throw new TypeError( `Expect an array of parameters, but got value of '${ typeof value }' type: ${ JSON.stringify( value, null, 4 ) }` ) }
+	        if ( validators.isNotArray( value ) ) { throw new TypeError( `Expect an array of parameters, but got value of '${ typeof value }' type: ${ JSON.stringify( value, null, 4 ) }` ) }
 
 	        this._parameters = value;
 	    }
@@ -5119,8 +5114,8 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    }
 
 	    set request( value ) {
-	        if ( iteeValidators.isNull( value ) ) { return }
-	        if ( iteeValidators.isUndefined( value ) ) { return }
+	        if ( validators.isNull( value ) ) { return }
+	        if ( validators.isUndefined( value ) ) { return }
 
 	        this._request = value;
 	    }
@@ -5176,7 +5171,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	            },
 	            ...parameters,
 	            ...{
-	                id: iteeValidators.isDefined( parameters.id ) ? parameters.id : v4()
+	                id: validators.isDefined( parameters.id ) ? parameters.id : v4()
 	            }
 	        };
 
@@ -5201,9 +5196,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        return this._uri
 	    }
 	    set uri( value ) {
-	        if ( iteeValidators.isNotDefined( value ) ) { throw new ReferenceError( 'WebAPIOrigin uri cannot be null or undefined !' )}
-	        if ( iteeValidators.isNotString( value ) ) { throw new TypeError( `WebAPIOrigin uri expect to be a string. Got '${ typeof value }' !` )}
-	        if ( iteeValidators.isEmptyString( value ) ) { throw new RangeError( 'WebAPIOrigin uri cannot be an empty string !' )}
+	        if ( validators.isNotDefined( value ) ) { throw new ReferenceError( 'WebAPIOrigin uri cannot be null or undefined !' )}
+	        if ( validators.isNotString( value ) ) { throw new TypeError( `WebAPIOrigin uri expect to be a string. Got '${ typeof value }' !` )}
+	        if ( validators.isEmptyString( value ) ) { throw new RangeError( 'WebAPIOrigin uri cannot be an empty string !' )}
 
 	        this._uri = value;
 	    }
@@ -5211,9 +5206,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        return this._allowedMethods
 	    }
 	    set allowedMethods( value ) {
-	        if ( iteeValidators.isNotDefined( value ) ) { throw new ReferenceError( 'WebAPIOrigin methods cannot be null or undefined ! Expect an array of method name.' )}
-	        if ( iteeValidators.isNotArray( value ) ) { throw new TypeError( `WebAPIOrigin methods expect to be an array of method name (string).Got '${ typeof value }' !` )}
-	        if ( iteeValidators.isEmptyArray( value ) ) { throw new RangeError( 'WebAPIOrigin methods cannot be an empty array ! Expect an array of method name.' )}
+	        if ( validators.isNotDefined( value ) ) { throw new ReferenceError( 'WebAPIOrigin methods cannot be null or undefined ! Expect an array of method name.' )}
+	        if ( validators.isNotArray( value ) ) { throw new TypeError( `WebAPIOrigin methods expect to be an array of method name (string).Got '${ typeof value }' !` )}
+	        if ( validators.isEmptyArray( value ) ) { throw new RangeError( 'WebAPIOrigin methods cannot be an empty array ! Expect an array of method name.' )}
 
 	        this._allowedMethods = value;
 	    }
@@ -5230,8 +5225,8 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        return this._isReady
 	    }
 	    set isReady( value ) {
-	        if ( iteeValidators.isNotDefined( value ) ) { throw new ReferenceError( 'WebAPIOrigin isReady cannot be null or undefined !' )}
-	        if ( iteeValidators.isNotBoolean( value ) ) { throw new TypeError( `WebAPIOrigin isReady expect a Boolean. Got '${ typeof value }' !` )}
+	        if ( validators.isNotDefined( value ) ) { throw new ReferenceError( 'WebAPIOrigin isReady cannot be null or undefined !' )}
+	        if ( validators.isNotBoolean( value ) ) { throw new TypeError( `WebAPIOrigin isReady expect a Boolean. Got '${ typeof value }' !` )}
 
 	        this._isReady = value;
 	    }
@@ -5239,8 +5234,8 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        return this._isReachable
 	    }
 	    set isReachable( value ) {
-	        if ( iteeValidators.isNotDefined( value ) ) { throw new ReferenceError( 'WebAPIOrigin isReachable cannot be null or undefined !' )}
-	        if ( iteeValidators.isNotBoolean( value ) ) { throw new TypeError( `WebAPIOrigin isReachable expect a Boolean. Got '${ typeof value }' !` )}
+	        if ( validators.isNotDefined( value ) ) { throw new ReferenceError( 'WebAPIOrigin isReachable cannot be null or undefined !' )}
+	        if ( validators.isNotBoolean( value ) ) { throw new TypeError( `WebAPIOrigin isReachable expect a Boolean. Got '${ typeof value }' !` )}
 
 	        this._isReachable = value;
 	    }
@@ -5317,7 +5312,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	        const _parameters = {
 	            ...{
-	                logger:               iteeCore.DefaultLogger,
+	                logger:               core.DefaultLogger,
 	                allowedOrigins:       [],
 	                requestTimeout:       2000,
 	                methods:              this,
@@ -5358,8 +5353,8 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     * @param value {TLogger}
 	     */
 	    set logger( value ) {
-	        if ( iteeValidators.isNull( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The logger cannot be null, expect a TLogger.` )}
-	        if ( iteeValidators.isUndefined( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The logger cannot be undefined, expect a TLogger.` )}
+	        if ( validators.isNull( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The logger cannot be null, expect a TLogger.` )}
+	        if ( validators.isUndefined( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The logger cannot be undefined, expect a TLogger.` )}
 	        if ( !value.isLogger ) { throw new ReferenceError( `[${ this._localOriginUri }]: The logger cannot be undefined, expect a TLogger.` )}
 
 	        this._logger = value;
@@ -5378,7 +5373,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    set allowedOrigins( value ) {
 
 	        this._allowedOrigins  = [];
-	        const _allowedOrigins = iteeUtils.toArray( value );
+	        const _allowedOrigins = utils.toArray( value );
 
 	        // Special case for any origin
 	        // Todo: should log error in production and cancel '*'
@@ -5414,10 +5409,10 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     * @param value {Number}
 	     */
 	    set requestTimeout( value ) {
-	        if ( iteeValidators.isNull( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The request timeout cannot be null, expect to be 0 or a positive number.` )}
-	        if ( iteeValidators.isUndefined( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The request timeout cannot be undefined, expect to be 0 or a positive number.` )}
-	        if ( iteeValidators.isNotNumber( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The request timeout expect to be 0 or a positive number.` )}
-	        if ( iteeValidators.isNumberNegative( value ) && !iteeValidators.isZero( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The request timeout expect to be 0 or a positive number.` )}
+	        if ( validators.isNull( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The request timeout cannot be null, expect to be 0 or a positive number.` )}
+	        if ( validators.isUndefined( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The request timeout cannot be undefined, expect to be 0 or a positive number.` )}
+	        if ( validators.isNotNumber( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The request timeout expect to be 0 or a positive number.` )}
+	        if ( validators.isNumberNegative( value ) && !validators.isZero( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The request timeout expect to be 0 or a positive number.` )}
 
 	        this._requestTimeout = value;
 	    }
@@ -5433,8 +5428,8 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     * @param value Array<Function>
 	     */
 	    set methods( value ) {
-	        if ( iteeValidators.isNull( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The methods cannot be null, expect any keyed collection of function.` )}
-	        if ( iteeValidators.isUndefined( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The methods cannot be undefined, expect any keyed collection of function.` )}
+	        if ( validators.isNull( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The methods cannot be null, expect any keyed collection of function.` )}
+	        if ( validators.isUndefined( value ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: The methods cannot be undefined, expect any keyed collection of function.` )}
 	        // Todo: isNotObject && isNotMap && isNotSet && isNotApi
 
 	        this._methods = value;
@@ -5477,14 +5472,14 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    }
 
 	    addEventListener( eventName, listener ) {
-	        if ( iteeValidators.isNotDefined( this._eventListeners[ eventName ] ) ) {
+	        if ( validators.isNotDefined( this._eventListeners[ eventName ] ) ) {
 	            this._eventListeners[ eventName ] = [];
 	        }
 
 	        this._eventListeners[ eventName ].push( listener );
 	    }
 	    removeListener( eventName, listener ) {
-	        if ( iteeValidators.isNotDefined( this._eventListeners[ eventName ] ) ) {
+	        if ( validators.isNotDefined( this._eventListeners[ eventName ] ) ) {
 	            return
 	        }
 
@@ -5574,7 +5569,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     * @private
 	     */
 	    _methodNotExist( methodName ) {
-	        return iteeValidators.isNotDefined( this.methods[ methodName ] )
+	        return validators.isNotDefined( this.methods[ methodName ] )
 	    }
 
 	    // Utils
@@ -5608,7 +5603,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	            const frames = document.getElementsByTagName( 'iframe' );
 	            const frame  = Array.from( frames ).find( iframe => iframe.src.includes( originURI ) );
-	            if ( iteeValidators.isNotDefined( frame ) ) {
+	            if ( validators.isNotDefined( frame ) ) {
 	                this.logger.warn( `[${ this._localOriginUri }]: Unable to find iframe element for [${ originURI }] URI !` );
 	                originWindow = null;
 	            } else {
@@ -5647,7 +5642,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        const broadcast = () => {
 
 	            const unreadyOrigins = this.allowedOrigins.filter( origin => !origin.isReady && origin.isReachable );
-	            if ( iteeValidators.isEmptyArray( unreadyOrigins ) ) {
+	            if ( validators.isEmptyArray( unreadyOrigins ) ) {
 	                return
 	            }
 
@@ -5683,7 +5678,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        if ( this._isSameOrigin( event.origin ) ) {
 	            this.logger.warn( `[${ this._localOriginUri }]: A local origin try to access the web api... 
                 or... Am i talking to myself  ?
-                Said i (${ iteeValidators.isString( event.data ) ? event.data : JSON.stringify( event.data ) }) ?
+                Said i (${ validators.isString( event.data ) ? event.data : JSON.stringify( event.data ) }) ?
                 Hummm... Ehhooo ! Who's there ?
             ` );
 	            return
@@ -5691,7 +5686,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	        // In case we are not in embbeded iframe or the origin is not an iframe set the origin window as the source event
 	        let origin = this._getAllowedOriginBy( 'uri', event.origin );
-	        if ( iteeValidators.isNotDefined( origin ) ) {
+	        if ( validators.isNotDefined( origin ) ) {
 
 	            // If we are here, we are called by an unknown origin but we are allowed for all. So create a new one
 	            origin = new WebAPIOrigin( {
@@ -5700,15 +5695,15 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	            } );
 	            this.allowedOrigins.push( origin );
 
-	        } else if ( iteeValidators.isNull( origin.window ) ) {
+	        } else if ( validators.isNull( origin.window ) ) {
 
 	            origin.window = event.source;
 
 	        }
 
 	        const eventData = event.data;
-	        const message   = iteeValidators.isObject( eventData ) ? eventData : JSON.parse( eventData );
-	        if ( iteeValidators.isNotDefined( message ) ) {
+	        const message   = validators.isObject( eventData ) ? eventData : JSON.parse( eventData );
+	        if ( validators.isNotDefined( message ) ) {
 	            this.logger.error( `[${ this._localOriginUri }]: Recieve null or undefined message from [${ origin.uri }] ! Expect a json object.` );
 	            return
 	        }
@@ -5834,7 +5829,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        clearTimeout( request.timeoutId );
 
 	        const result = response.result;
-	        if ( iteeValidators.isDefined( result ) ) {
+	        if ( validators.isDefined( result ) ) {
 
 	            if ( result.type === '_error' ) {
 	                request.reject( result.error );
@@ -5987,11 +5982,11 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     */
 	    postMessageTo( originId, message, force = false ) {
 
-	        if ( iteeValidators.isNotDefined( originId ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: Unable to post message to null or undefined origin id !` ) }
-	        if ( iteeValidators.isNotDefined( message ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: Unable to post null or undefined message !` ) }
+	        if ( validators.isNotDefined( originId ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: Unable to post message to null or undefined origin id !` ) }
+	        if ( validators.isNotDefined( message ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: Unable to post null or undefined message !` ) }
 
 	        const origin = this._getAllowedOriginBy( 'id', originId );
-	        if ( iteeValidators.isNotDefined( origin ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: Unable to retrieved origin with id: ${ originId }` ) }
+	        if ( validators.isNotDefined( origin ) ) { throw new ReferenceError( `[${ this._localOriginUri }]: Unable to retrieved origin with id: ${ originId }` ) }
 
 	        try {
 
@@ -6326,9 +6321,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     */
 	    postData( type, arrayBuffer ) {
 
-	        if ( iteeValidators.isArray( arrayBuffer ) ) {
+	        if ( validators.isArray( arrayBuffer ) ) {
 	            postMessage( new WorkerMessageData( type, arrayBuffer ).toJSON(), [ ...arrayBuffer ] );
-	        } else if ( iteeValidators.isArrayBuffer( arrayBuffer ) ) {
+	        } else if ( validators.isArrayBuffer( arrayBuffer ) ) {
 	            postMessage( new WorkerMessageData( type, arrayBuffer ).toJSON(), [ arrayBuffer ] );
 	        } else {
 	            throw new TypeError( `AbstractWorker.postData: Unable to post data of type [${ type }].` )
@@ -6343,19 +6338,19 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	     */
 	    onMessage( message ) {
 
-	        if ( iteeValidators.isNotDefined( message ) ) {
+	        if ( validators.isNotDefined( message ) ) {
 	            this.postError( new Error( 'Message event cannot be null or undefined !' ) );
 	            return true
 	        }
 
 	        const data = message.data;
-	        if ( iteeValidators.isNotDefined( data ) ) {
+	        if ( validators.isNotDefined( data ) ) {
 	            this.postError( new Error( 'Message data cannot be null or undefined !' ) );
 	            return true
 	        }
 
 	        const dataType = data.type;
-	        if ( iteeValidators.isNotDefined( dataType ) ) {
+	        if ( validators.isNotDefined( dataType ) ) {
 	            this.postError( new Error( 'Message data type cannot be null or undefined !' ) );
 	            return true
 	        }
@@ -6363,23 +6358,23 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	        if ( data.type === 'methodCall' ) {
 
 	            const methodName = data.method;
-	            if ( iteeValidators.isNotDefined( methodName ) ) {
+	            if ( validators.isNotDefined( methodName ) ) {
 	                this.postError( new Error( 'Message of type "methodCall" cannot have null, undefined or empty name !' ) );
 	                return true
 	            }
 
-	            if ( iteeValidators.isNotString( methodName ) ) {
+	            if ( validators.isNotString( methodName ) ) {
 	                this.postError( new Error( 'Message of type "methodCall" expect name to be a string !' ) );
 	                return true
 	            }
 
-	            if ( iteeValidators.isEmptyString( methodName ) ) {
+	            if ( validators.isEmptyString( methodName ) ) {
 	                this.postError( new Error( 'Message of type "methodCall" expect name to be a non empty string !' ) );
 	                return true
 	            }
 
 	            const methodParameters = data.parameters || [];
-	            if ( iteeValidators.isNotArray( methodParameters ) ) {
+	            if ( validators.isNotArray( methodParameters ) ) {
 	                this.postError( new Error( 'Message of type "methodCall" expect parameters to be an array !' ) );
 	                return true
 	            }
@@ -6438,9 +6433,9 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    }
 
 	    set method( value ) {
-	        if ( iteeValidators.isNull( value ) ) { return }
-	        if ( iteeValidators.isUndefined( value ) ) { return }
-	        if ( iteeValidators.isNotString( value ) ) { return }
+	        if ( validators.isNull( value ) ) { return }
+	        if ( validators.isUndefined( value ) ) { return }
+	        if ( validators.isNotString( value ) ) { return }
 
 	        this._method = value;
 	    }
@@ -6450,7 +6445,7 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 	    }
 
 	    set parameters( value ) {
-	        if ( iteeValidators.isNotArray( value ) ) { return }
+	        if ( validators.isNotArray( value ) ) { return }
 
 	        this._parameters = value;
 	    }
@@ -6469,38 +6464,38 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	}
 
+	exports.AbstractFactory = AbstractFactory;
 	exports.AbstractWorker = AbstractWorker;
 	exports.ArrayBinaryConverter = ArrayBinaryConverter;
+	exports.BinaryConverter = BinaryConverter;
+	exports.BinaryReader = BinaryReader;
+	exports.BinarySerializer = BinarySerializer;
 	exports.BinaryType = BinaryType;
+	exports.BinaryWriter = BinaryWriter;
 	exports.Byte = Byte;
+	exports.CloningFactory = CloningFactory;
+	exports.DatabaseManager = DatabaseManager;
 	exports.DateBinaryConverter = DateBinaryConverter;
 	exports.DefaultBinarySerializer = binarySerializerInstance;
 	exports.Endianness = Endianness;
 	exports.FileFormat = FileFormat;
 	exports.HttpStatusCode = HttpStatusCode;
 	exports.HttpVerb = HttpVerb;
+	exports.IdFactory = IdFactory;
+	exports.IdFactoryType = IdFactoryType;
+	exports.InstancingFactory = InstancingFactory;
+	exports.KeyboardController = KeyboardController;
 	exports.Keys = Keys;
 	exports.MimeType = MimeType;
 	exports.Mouse = Mouse;
+	exports.MouseController = MouseController;
 	exports.NullBinaryConverter = NullBinaryConverter;
 	exports.NumberBinaryConverter = NumberBinaryConverter;
 	exports.ObjectBinaryConverter = ObjectBinaryConverter;
 	exports.RegExBinaryConverter = RegExBinaryConverter;
 	exports.ResponseType = ResponseType;
+	exports.Store = Store;
 	exports.StringBinaryConverter = StringBinaryConverter;
-	exports.TAbstractFactory = TAbstractFactory;
-	exports.TBinaryConverter = TBinaryConverter;
-	exports.TBinaryReader = TBinaryReader;
-	exports.TBinarySerializer = TBinarySerializer;
-	exports.TBinaryWriter = TBinaryWriter;
-	exports.TCloningFactory = TCloningFactory;
-	exports.TDataBaseManager = TDataBaseManager;
-	exports.TIdFactory = TIdFactory;
-	exports.TIdFactoryType = TIdFactoryType;
-	exports.TInstancingFactory = TInstancingFactory;
-	exports.TKeyboardController = TKeyboardController;
-	exports.TMouseController = TMouseController;
-	exports.TStore = TStore;
 	exports.UndefinedBinaryConverter = UndefinedBinaryConverter;
 	exports.WebAPI = WebAPI;
 	exports.WebAPIMessage = WebAPIMessage;
@@ -6520,5 +6515,5 @@ this.Itee.Client = (function (exports, iteeUtils, iteeValidators, iteeCore) {
 
 	return exports;
 
-})({}, Itee.Utils, Itee.Validators, Itee.Core);
-//# sourceMappingURL=itee-client.iife.js.map
+})({}, utils, validators, core);
+//# sourceMappingURL=client.js.map
