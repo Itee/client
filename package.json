@@ -24,9 +24,20 @@
     "url": "git+https://github.com/Itee/client.git"
   },
   "type": "module",
-  "main": "builds/client.cjs.js",
-  "module": "builds/client.esm.js",
-  "browser": "builds/client.iife.js",
+  "main": "./builds/client.js",
+  "exports": {
+    ".": {
+      "node": "./builds/client.js",
+      "default": "./builds/client.js"
+    },
+    "./*": "./*"
+  },
+  "sideEffects": false,
+  "files": [
+    "builds",
+    "sources",
+    "CHANGELOG.md"
+  ],
   "homepage": "https://github.com/Itee/client#readme",
   "man": "./docs/index.html",
   "bugs": {
@@ -35,14 +46,6 @@
   "engines": {
     "node": ">=20"
   },
-  "os": [
-    "win32",
-    "linux"
-  ],
-  "cpu": [
-    "x64",
-    "ia32"
-  ],
   "scripts": {
     "default": "gulp --tasks",
     "refresh": "node ./node_modules/@itee/tasks/scripts/refresh.mjs",
