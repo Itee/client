@@ -8,9 +8,9 @@
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses}
  * 
  */
-import { toEnum, toArray } from '@itee/utils';
 import { isNull, isUndefined, isNotObject, isNotBoolean, isNotArray, isString, isFunction, isNotUndefined, isNotArrayBuffer, isNotNumber, isBoolean, isNumber, isArray, isObject, isNotDefined, isNotString, isEmptyString, isBlankString, isNumberPositive, isNumberNegative, isZero, isNotEmptyArray, isArrayOfSingleElement, isNotEmptyObject, isNotEmptyString, isNotBlankString, isEmptyObject, isDefined, isEmptyArray, isArrayBuffer } from '@itee/validators';
-import { DefaultLogger, TLogger } from '@itee/core';
+import { toEnum, toArray } from '@itee/utils';
+import { DefaultLogger, Logger } from '@itee/core';
 
 /**
  * A freezed javascript object used like an enum.
@@ -3174,7 +3174,7 @@ class DatabaseManager {
 
     /**
      *
-     * @returns {TLogger}
+     * @returns {Logger}
      */
     get logger() {
         return this._logger
@@ -3184,7 +3184,7 @@ class DatabaseManager {
 
         if ( isNull( value ) ) { throw new TypeError( 'Progress manager cannot be null ! Expect an instance of TProgressManager.' ) }
         if ( isUndefined( value ) ) { throw new TypeError( 'Progress manager cannot be undefined ! Expect an instance of TProgressManager.' ) }
-        if ( !( value instanceof TLogger ) ) { throw new TypeError( `Progress manager cannot be an instance of ${ value.constructor.name } ! Expect an instance of TProgressManager.` ) }
+        if ( !( value instanceof Logger ) ) { throw new TypeError( `Progress manager cannot be an instance of ${ value.constructor.name } ! Expect an instance of TProgressManager.` ) }
 
         this._logger = value;
 

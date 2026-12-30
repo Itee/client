@@ -19,7 +19,7 @@
 
 import {
     DefaultLogger,
-    TLogger
+    Logger
 }                 from '@itee/core'
 import { toEnum } from '@itee/utils'
 import {
@@ -259,7 +259,7 @@ class DatabaseManager {
 
     /**
      *
-     * @returns {TLogger}
+     * @returns {Logger}
      */
     get logger() {
         return this._logger
@@ -269,7 +269,7 @@ class DatabaseManager {
 
         if ( isNull( value ) ) { throw new TypeError( 'Progress manager cannot be null ! Expect an instance of TProgressManager.' ) }
         if ( isUndefined( value ) ) { throw new TypeError( 'Progress manager cannot be undefined ! Expect an instance of TProgressManager.' ) }
-        if ( !( value instanceof TLogger ) ) { throw new TypeError( `Progress manager cannot be an instance of ${ value.constructor.name } ! Expect an instance of TProgressManager.` ) }
+        if ( !( value instanceof Logger ) ) { throw new TypeError( `Progress manager cannot be an instance of ${ value.constructor.name } ! Expect an instance of TProgressManager.` ) }
 
         this._logger = value
 
