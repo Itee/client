@@ -6,9 +6,6 @@
     "itee",
     "itee-client",
     "ui",
-    "webgl",
-    "three",
-    "threejs-full-es6",
     "3d",
     "frontend"
   ],
@@ -39,7 +36,6 @@
     "CHANGELOG.md"
   ],
   "homepage": "https://github.com/Itee/client#readme",
-  "man": "./docs/index.html",
   "bugs": {
     "url": "https://github.com/Itee/client/issues"
   },
